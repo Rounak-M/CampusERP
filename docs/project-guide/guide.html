@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CampusERP (SIMS) · Mini Project Guide</title>
+<style>
+@font-face { font-family: 'PS'; src: url('../../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'SS'; src: url('../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; } @page :first { margin: 0; }
+:root { --green:#1e5a4c; --deep:#12342c; --brass:#b08a3e; --ink:#1b2420; --muted:#5f6b66; --line:#dfe4e1; --soft:#f2f5f3; --brass-soft:#f6efde; --red:#b42318; --red-soft:#fdf0ee; }
+* { box-sizing: border-box; }
+html { font-family: 'PS', 'Segoe UI', sans-serif; color: var(--ink); font-size: 9.3pt; line-height: 1.45; }
+body { margin: 0; }
+h1, h2, h3 { font-family: 'SS', Georgia, serif; color: var(--deep); line-height: 1.2; margin: 0; }
+h2 { font-size: 20pt; font-weight: 650; margin-bottom: 4mm; }
+h3 { font-size: 12pt; font-weight: 650; margin: 4mm 0 1.5mm; }
+p { margin: 0 0 2.4mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6.5mm; }
+li { margin-bottom: 1mm; }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 8.6pt; background: var(--soft); border-radius: 3px; padding: 0 3px; color: #22403a; }
+.page { page-break-after: auto; margin-bottom: 9mm; } .page:first-child { page-break-after: always; margin: 0; } .engine-head, h2, h3, .kicker { break-after: avoid; } .engine-head { margin-top: 6mm; } .keep { break-inside: avoid; } .newpage { break-before: page; } .er, .flow, .grid2, .arch { break-inside: avoid; } td:first-child { white-space: nowrap; }
+.page:last-child { page-break-after: auto; }
+.lead { font-size: 11pt; color: var(--muted); max-width: 165mm; }
+.kicker { font-size: 8.5pt; font-weight: 600; color: var(--brass); margin-bottom: 1.5mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 8.2pt; page-break-inside: auto; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.2px solid var(--line); padding: 1.2mm 1.8mm; background: var(--soft); }
+td { border-bottom: 1px solid var(--line); padding: 1.1mm 1.8mm; vertical-align: top; }
+tr { page-break-inside: avoid; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 3.5mm 4mm; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.rule { background: var(--brass-soft); border: 1px solid #ead9b0; border-radius: 6px; padding: 4mm 5mm; margin: 3mm 0 5mm; }
+.rule b { color: #6e5318; }
+.warn { background: var(--red-soft); border: 1px solid #f3c9c3; border-radius: 6px; padding: 3mm 4mm; margin: 2mm 0 4mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.stat { border: 1px solid var(--line); border-radius: 6px; padding: 3mm; }
+.stat b { display: block; font-family: 'SS', serif; font-size: 18pt; color: var(--deep); line-height: 1.1; }
+.stat span { font-size: 8.5pt; color: var(--muted); }
+.engine-head { display: flex; align-items: center; gap: 4mm; margin-bottom: 4mm; }
+.engine-num { width: 14mm; height: 14mm; border-radius: 50%; background: var(--deep); color: var(--brass); font-family: 'SS', serif; font-size: 18pt; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.engine-head h2 { margin: 0; }
+.engine-head .sub { color: var(--muted); font-size: 9.5pt; }
+.files code { display: inline-block; margin: 0 1mm 1mm 0; }
+.qa td:first-child { width: 18mm; font-weight: 600; color: var(--green); }
+.small { font-size: 8.5pt; color: var(--muted); }
+/* cover */
+.cover { height: 296mm; display: flex; flex-direction: column; justify-content: space-between; background: var(--deep); color: #d6e3de; padding: 26mm 22mm; }
+.cover h1 { color: #fff; font-size: 34pt; font-weight: 600; margin-top: 30mm; }
+.cover .tag { color: var(--brass); font-weight: 600; font-size: 10pt; }
+.cover p { color: #c9d8d2; font-size: 12pt; max-width: 140mm; }
+.cover .meta { font-size: 9pt; color: #8aa59b; }
+/* architecture */
+.arch { display: grid; grid-template-columns: 1fr 42mm; gap: 4mm; margin: 4mm 0; }
+.layer { border: 1.4px solid var(--green); border-radius: 6px; padding: 3mm 4mm; background: #fff; }
+.layer h4 { margin: 0 0 1mm; font-family: 'SS', serif; font-size: 11pt; color: var(--deep); }
+.layer p { font-size: 8.8pt; margin: 0; color: var(--muted); }
+.arrow { text-align: center; font-size: 8.3pt; color: var(--green); padding: 1.2mm 0; }
+.arrow b { font-size: 11pt; }
+.side { border: 1.4px dashed var(--brass); border-radius: 6px; padding: 3mm; background: var(--brass-soft); font-size: 8.6pt; }
+.side h4 { margin: 0 0 1.5mm; font-family: 'SS', serif; font-size: 11pt; color: #6e5318; }
+.roles { display: flex; gap: 3mm; justify-content: center; margin-bottom: 1.5mm; }
+.role { border: 1px solid var(--line); border-radius: 999px; padding: 1mm 4mm; font-size: 8.6pt; background: var(--soft); }
+/* flow */
+.flow { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; margin: 3mm 0; }
+.fbox { border: 1.3px solid var(--green); border-radius: 5px; padding: 2mm 4mm; font-size: 8.8pt; background: #fff; text-align: center; min-width: 90mm; }
+.fdec { border-color: var(--brass); background: var(--brass-soft); }
+.fstop { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.fok { background: var(--green); color: #fff; }
+.fa { color: var(--green); font-size: 9pt; line-height: 1; }
+.er { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0; }
+.ent { border: 1px solid var(--green); border-radius: 5px; font-size: 8.2pt; page-break-inside: avoid; }
+.ent b { display: block; background: var(--green); color: #fff; padding: 1mm 2.5mm; border-radius: 4px 4px 0 0; font-weight: 600; }
+.ent div { padding: 0.6mm 2.5mm; border-bottom: 1px solid var(--soft); }
+.pk { color: var(--brass); font-weight: 700; }
+.fk { color: var(--green); }
+.toc li { margin-bottom: 1.8mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="page">
+  <div class="cover">
+    <div class="tag">BCA Mini Project · Foundation Integration Course</div>
+    <div>
+      <h1>CampusERP<br>Student Information Management System</h1>
+      <p style="margin-top:8mm">What the project is, how it works inside, and how each of the four engines answers at the gates.</p>
+    </div>
+    <div class="meta">
+      Theme 1 · Rule-Checked Records Register<br>
+      Four engines · Five subjects · Five gates · 50 marks<br>
+      Department of BCA · KLE Technological University, Hubballi<br>
+      Prepared December 2026
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTENTS + ONE PAGE ============================== -->
+<section class="page">
+  <div class="kicker">How to use this guide</div>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><b>The project in one page.</b> The problem, the users, the one rule.</li>
+    <li><b>Architecture.</b> The four engines and what passes between them.</li>
+    <li><b>Engine 1: Data &amp; Integrity.</b> Tables, keys, constraints, row-level security.</li>
+    <li><b>Engine 2: Logic &amp; Rule.</b> The hall ticket rule, the permission check, the hand-built structures.</li>
+    <li><b>Engine 3: Interface &amp; Access.</b> Screens per role, the request path, the second check on the server.</li>
+    <li><b>Engine 4: Testing &amp; Validation.</b> Test suites, boundary cases, the defect log, version control.</li>
+    <li><b>Interfaces between engines.</b> What each engine sends, and what happens if it sends nothing.</li>
+    <li><b>Integration Map.</b> Where each of the five subjects shows up, with file names.</li>
+    <li><b>Gate preparation.</b> Evidence per gate, and viva questions at the four levels.</li>
+    <li><b>Running the project.</b> One command, three test accounts.</li>
+  </ol>
+
+  <h3>Who owns what</h3>
+  <p>Each member owns one engine, works on its own branch, and answers for it alone at every gate.</p>
+  <table>
+    <tr><th>Engine</th><th>Subject</th><th>Owner</th><th>Git branch</th></tr>
+    <tr><td>1 · Data &amp; Integrity</td><td>Database Management Systems</td><td>Member 1</td><td><code>engine-1-data-integrity</code></td></tr>
+    <tr><td>2 · Logic &amp; Rule</td><td>Data Structures &amp; Programming</td><td>Member 2</td><td><code>engine-2-logic-rule</code></td></tr>
+    <tr><td>3 · Interface &amp; Access</td><td>Web Technologies</td><td>Member 3</td><td><code>engine-3-interface-access</code></td></tr>
+    <tr><td>4 · Testing &amp; Validation</td><td>Software Engineering &amp; SDLC</td><td>Member 4</td><td><code>engine-4-testing-validation</code></td></tr>
+  </table>
+  <p class="small">Object-Oriented Programming runs through all four: modules with one responsibility each, one shared editor reused on 28 screens, and errors handled at every layer.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">1 · The project in one page</div>
+  <h2>A college's records, with the rules kept in the database</h2>
+  <p class="lead">CampusERP (internally "SIMS") keeps a college's records: institution structure, the academic calendar, curriculum, students and staff, admissions, registration, timetable, attendance, assessment and results, fees, documents, announcements and staff research profiles.</p>
+
+  <h3>The problem</h3>
+  <p>In a typical college these records live in separate registers and spreadsheets. A student's dues, attendance and registration are kept by different offices, so problems surface late. A hall ticket or certificate gets held at the counter because a fee hold is discovered on the day, and the student cannot fix it in time. When a rule is checked only on a form, anyone who skips the form (a direct request, a script, a careless edit) skips the rule.</p>
+
+  <h3>The users</h3>
+  <table>
+    <tr><th>Role</th><th>What they do in the system</th><th>Test account</th></tr>
+    <tr><td>Administrator</td><td>Sets up the institution, users and roles; sees every module and the audit trail</td><td><code>sims.test.admin@gmail.com</code></td></tr>
+    <tr><td>Faculty</td><td>Timetable, attendance, assessment, results, own staff profile and HR records</td><td><code>sims.test.employee@gmail.com</code></td></tr>
+    <tr><td>Student</td><td>Own attendance, results, fees, documents; requests hall tickets and certificates; raises grievances</td><td><code>sims.test.student@gmail.com</code></td></tr>
+  </table>
+  <p class="small">The database defines 39 roles in all (registrar, fee officer, exam controller and others). The three above are the demo accounts.</p>
+
+  <div class="rule">
+    <b>The one rule (Theme 1, Rule-Checked Records Register).</b><br>
+    A hall ticket request is accepted only if the student holds an approved registration in that academic term and has no active <i>examination</i> fee hold. The ticket is issued only if, at the moment of approval, there is still no active <i>hall ticket</i> hold. The rule is checked inside the database, so a request that skips the form is refused in exactly the same way.
+  </div>
+
+  <h3>Why this theme</h3>
+  <p>The theme's question is <i>"Where is this rule checked, and what stops someone skipping it?"</i> In this project the answer is always the same: the rule lives in a database function or trigger, the web server calls that function, and the form only repeats the check to give a quicker message. The same pattern protects fee holds on registration and certificates, attendance corrections, results publication and every other write.</p>
+
+  <div class="grid4">
+    <div class="stat"><b>225</b><span>tables</span></div>
+    <div class="stat"><b>441</b><span>database functions</span></div>
+    <div class="stat"><b>643</b><span>row-level security policies</span></div>
+    <div class="stat"><b>240</b><span>CHECK constraints</span></div>
+    <div class="stat"><b>518</b><span>foreign keys</span></div>
+    <div class="stat"><b>214</b><span>triggers</span></div>
+    <div class="stat"><b>55</b><span>application screens</span></div>
+    <div class="stat"><b>242</b><span>automated tests</span></div>
+  </div>
+</section>
+
+<!-- ============================== ARCHITECTURE ============================== -->
+<section class="page">
+  <div class="kicker newpage">2 · Architecture</div>
+  <h2>Four engines, one request path</h2>
+  <p class="lead">Every click follows the same path down and back. Engine 4 sits beside the stack and tests every layer.</p>
+
+  <div class="arch">
+    <div>
+      <div class="roles"><span class="role">Student</span><span class="role">Faculty</span><span class="role">Administrator</span></div>
+      <div class="arrow"><b>↓</b> sign-in, page request, form submit</div>
+      <div class="layer">
+        <h4>Engine 3 · Interface &amp; Access (Web Technologies)</h4>
+        <p>Next.js 16 pages per role · <code>src/proxy.ts</code> sends anyone without a session to sign-in · each page resolves the caller with <code>my_context()</code> · sidebar shows only the modules the role can read</p>
+      </div>
+      <div class="arrow"><b>↓</b> RPC call with the user's signed token (e.g. <code>svc_request_create</code>) &nbsp;&nbsp; <b>↑</b> rows, or a refusal with its reason</div>
+      <div class="layer">
+        <h4>Engine 2 · Logic &amp; Rule (Data Structures &amp; Programming)</h4>
+        <p>Rule functions in PL/pgSQL (hall ticket, holds, results, fees) · permission check <code>can_student</code> / <code>can_global</code> · TypeScript logic: hierarchy graph, ranked page search, calendar grid</p>
+      </div>
+      <div class="arrow"><b>↓</b> read and write rows &nbsp;&nbsp; <b>↑</b> rows, or a constraint error</div>
+      <div class="layer">
+        <h4>Engine 1 · Data &amp; Integrity (Database Management Systems)</h4>
+        <p>PostgreSQL (Supabase) · 225 tables, primary and foreign keys, CHECK constraints, triggers that refuse a bad row, row-level security on every table, an audit trail of every change</p>
+      </div>
+    </div>
+    <div class="side">
+      <h4>Engine 4 · Testing &amp; Validation</h4>
+      <p><b>Unit</b>: navigation, formatting, calendar export (38 tests)</p>
+      <p><b>Database</b>: policies, editing, uploads, demo data joins (90 tests)</p>
+      <p><b>End to end</b>: every screen signed in, editing, downloads (114 tests)</p>
+      <p><b>Defect log</b> with root causes</p>
+      <p><b>Version control</b>: one branch per engine</p>
+      <p><b>Report</b>: this guide</p>
+    </div>
+  </div>
+
+  <h3>The technology, plainly</h3>
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+    <tr><td>Database</td><td>PostgreSQL via Supabase</td><td>Real constraints, triggers and row-level security, so rules can live next to the data</td></tr>
+    <tr><td>Server API</td><td>PostgREST (built into Supabase)</td><td>Turns each database function into an HTTP endpoint; no separate back-end to keep in step</td></tr>
+    <tr><td>Sign-in</td><td>Supabase Auth</td><td>Passwords, sessions, password reset and authenticator-app MFA</td></tr>
+    <tr><td>Web app</td><td>Next.js 16 (React 19, TypeScript)</td><td>Pages are rendered on the server with the user's session, so data never reaches a browser that may not see it</td></tr>
+    <tr><td>Styling</td><td>Tailwind CSS 4 with design tokens</td><td>One file of colours and type sizes (<code>src/app/globals.css</code>) drives every screen</td></tr>
+    <tr><td>Tests</td><td>Vitest, PGlite, Playwright</td><td>Unit tests, database tests on an embedded Postgres, browser tests on the real app</td></tr>
+  </table>
+</section>
+
+<!-- ============================== ENGINE 1 ============================== -->
+<section class="page">
+  <div class="engine-head"><div class="engine-num">1</div><div><h2>Data &amp; Integrity</h2><div class="sub">Database Management Systems · Member 1 · branch <code>engine-1-data-integrity</code></div></div></div>
+  <p class="lead">Engine 1 makes sure bad data cannot get in, even if the form is skipped. It owns the tables, keys, constraints, triggers and the row-level security policies.</p>
+
+  <h3>Where it lives</h3>
+  <p class="files"><code>supabase/migrations/001…072</code> <code>supabase/demo/demo-data.sql</code> <code>tools/seed_demo.sql</code> <code>docs/SCHEMA.md</code> <code>docs/RLS_SECURITY_MODEL.md</code> <code>docs/RLS_POLICY_MAP.md</code></p>
+  <p>The schema is built by 72 migrations, applied in order. <code>001</code> creates the tables and keys, <code>017</code> the helper functions, <code>018</code> every policy, <code>019</code> and <code>021</code> the functions the app calls, <code>020</code> the triggers, and <code>064</code> the reference data (genders, states, grade scales). <code>072</code> is a fix added during this project (see the defect log).</p>
+
+  <h3>The part of the data model behind the one rule</h3>
+  <div class="er">
+    <div class="ent"><b>student</b><div><span class="pk">PK</span> student_id</div><div>student_number (unique)</div><div>display_name, date_of_birth</div><div>student_status</div></div>
+    <div class="ent"><b>student_programme_enrolment</b><div><span class="pk">PK</span> enrolment_id</div><div><span class="fk">FK</span> student_id → student</div><div><span class="fk">FK</span> programme_id → programme</div><div>enrolment_status</div></div>
+    <div class="ent"><b>student_term_registration</b><div><span class="pk">PK</span> term_registration_id</div><div><span class="fk">FK</span> enrolment_id</div><div><span class="fk">FK</span> programme_term_offering_id</div><div>registration_status</div></div>
+    <div class="ent"><b>student_financial_account</b><div><span class="pk">PK</span> student_account_id</div><div><span class="fk">FK</span> student_id → student</div><div>account_number, account_status</div></div>
+    <div class="ent"><b>student_financial_hold</b><div><span class="pk">PK</span> hold_id</div><div><span class="fk">FK</span> student_account_id</div><div>hold_type (REGISTRATION, EXAMINATION, HALL_TICKET, CERTIFICATE…)</div><div>hold_status</div></div>
+    <div class="ent"><b>student_service_request</b> <div><span class="pk">PK</span> service_request_id</div><div><span class="fk">FK</span> student_id, academic_term_id</div><div>request_kind, request_status</div><div>reference_number (HT-2026-000001)</div></div>
+  </div>
+  <p class="small"><code>student_service_request</code> lives in the private schema <code>sims_private</code>, which the browser cannot reach at all; only the request functions can touch it. Every change is written to <code>activity_audit</code>.</p>
+
+  <h3>How bad data is refused</h3>
+  <table>
+    <tr><th>Protection</th><th>Example in this project</th><th>What it stops</th></tr>
+    <tr><td>Primary key</td><td>every table has one; composite keys on link tables</td><td>two rows for the same thing</td></tr>
+    <tr><td>Foreign key (518)</td><td><code>student_term_registration.enrolment_id → student_programme_enrolment</code></td><td>a registration for a student who does not exist</td></tr>
+    <tr><td>CHECK constraint (240)</td><td>hold type limited to a fixed list; marks within range; dates in order</td><td>a value outside the allowed set</td></tr>
+    <tr><td>Unique index</td><td>one open service request per student and kind</td><td>a duplicate hall ticket request</td></tr>
+    <tr><td>Trigger (214)</td><td><code>sims_guard_term_registration_hold</code>, <code>sims_guard_certificate_hold</code></td><td>registering or issuing a certificate while a fee hold is active, even through a direct insert</td></tr>
+    <tr><td>Row-level security (643 policies)</td><td>a student's rows are readable by that student and by staff whose scope covers them</td><td>one student reading another's marks or fees</td></tr>
+    <tr><td>Audit trigger</td><td><code>sims_private.audit_row(...)</code> on 88 tables</td><td>a change nobody can trace</td></tr>
+  </table>
+
+  <h3>Decisions Member 1 must defend</h3>
+  <ul>
+    <li><b>Why is the hold a separate table, not a column on the student?</b> A student can have several holds of different types at once, each with its own reason and release date. As a column, a second hold would overwrite the first and the history would be lost.</li>
+    <li><b>Why a private schema?</b> Tables in <code>sims_private</code> are invisible to the API. The only way in is a function that checks the rule first.</li>
+    <li><b>Why row-level security, not filtering in the app?</b> A filter in the app is skipped by anyone who calls the API directly. A policy is applied by the database to every query, whatever sent it.</li>
+  </ul>
+</section>
+
+<!-- ============================== ENGINE 2 ============================== -->
+<section class="page">
+  <div class="engine-head"><div class="engine-num">2</div><div><h2>Logic &amp; Rule</h2><div class="sub">Data Structures &amp; Programming · Member 2 · branch <code>engine-2-logic-rule</code></div></div></div>
+  <p class="lead">Engine 2 holds the main rules and calculations. Most rules are database functions, so they run next to the data. The TypeScript side holds the structures and algorithms built by hand.</p>
+
+  <h3>Where it lives</h3>
+  <p class="files"><code>supabase/migrations/017_identity_map_and_rbac_helpers.sql</code> (rule helpers) <code>021_finance_rpcs.sql</code> (write functions) <code>019_my_context_rpc.sql</code> (read functions) <code>src/features/structure/hierarchy.ts</code> <code>src/components/command-palette.tsx</code> <code>src/lib/nav.ts</code> <code>src/features/calendar/calendar-documents.ts</code></p>
+
+  <h3>The one rule as numbered steps: <code>svc_request_create('HALL_TICKET', term)</code></h3>
+  <div class="grid2">
+    <div class="flow">
+      <div class="fbox">Student asks for a hall ticket for a term</div><div class="fa">▼</div>
+      <div class="fbox fdec">1 · Is the caller this student, or staff with<br><code>DOCUMENT.ALL.CREATE</code> over this student?</div><div class="fa">▼ yes</div>
+      <div class="fbox fdec">2 · Is there a registration in that term with<br>status REGISTERED or APPROVED?</div><div class="fa">▼ yes</div>
+      <div class="fbox fdec">3 · No active EXAMINATION hold?</div><div class="fa">▼ yes</div>
+      <div class="fbox fdec">4 · No other open hall ticket request?</div><div class="fa">▼ yes</div>
+      <div class="fbox fok">Request saved as SUBMITTED · audit entry written</div>
+    </div>
+    <div>
+      <div class="fbox fstop" style="min-width:0;margin-bottom:2mm">No at step 1 → "Not authorised (DOCUMENT.ALL.CREATE)"</div>
+      <div class="fbox fstop" style="min-width:0;margin-bottom:2mm">No at step 2 → "A hall ticket needs a registration in that academic term"</div>
+      <div class="fbox fstop" style="min-width:0;margin-bottom:2mm">No at step 3 → "This is blocked by a fee hold (examination)"</div>
+      <div class="fbox fstop" style="min-width:0;margin-bottom:4mm">No at step 4 → "There is already an open request of this kind"</div>
+      <p><b>Then the controller decides</b> (<code>svc_request_decide</code>):</p>
+      <ol>
+        <li>Caller must hold <code>DOCUMENT.ALL.APPROVE</code> over this student.</li>
+        <li>Approve or reject only a SUBMITTED request; a rejection needs a reason.</li>
+        <li>On approve and on issue, check again: no active HALL_TICKET hold.</li>
+        <li>On issue, generate the number <code>HT-YYYY-000001</code> from a sequence.</li>
+        <li>Write the decision to the audit trail.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn"><b>Weak point to know before the viva.</b> This function stops at the <i>first</i> failing check, so a student with two problems sees only one. The orientation's worked example collects every reason. There is also no attendance check (for example 75% in every subject). Both are good Sprint 3 improvements for Member 2: gather the reasons into a list, read the attendance limit from a <code>rule_value</code> table, and return the whole list.</div>
+
+  <h3>The permission check: <code>can_student(codes, student, write)</code></h3>
+  <p>Every rule function first asks whether the caller may act on this student. A role grants a permission such as <code>FEES.FEE_PAYMENT.READ</code> at a <b>scope</b>: GLOBAL (whole college), INSTITUTION, CAMPUS, DEPARTMENT, PROGRAMME or SELF. The check walks from the student to their programme, department, campus and institution, and passes if any of the caller's grants covers one of them. <code>can_global</code> is the strict version that passes only for GLOBAL grants.</p>
+
+  <div class="keep"><h3>Structures and algorithms built by hand</h3>
+  <table>
+    <tr><th>What</th><th>File</th><th>Structure</th><th>Why it was chosen</th></tr>
+    <tr><td>Institution builder</td><td><code>structure/hierarchy.ts</code></td><td>A directed graph of parent → child edges (institution → campus → department → programme …), walked as a path stack</td><td>The next button depends on where you stand; a graph answers "what can come under this row" in one lookup instead of a chain of if-statements</td></tr>
+    <tr><td>Jump-to-page search (Ctrl K)</td><td><code>command-palette.tsx</code></td><td>A list scored 0/1/2 (name starts with the text, name contains it, only the group matches), then sorted, keeping sidebar order for ties</td><td>We decide which result comes first, not the order the list happened to be in</td></tr>
+    <tr><td>Sidebar visibility</td><td><code>lib/nav.ts</code></td><td>A set of readable modules, filtered per item (module, student-only, employee-only, global-only)</td><td>Set membership is constant-time; the menu is rebuilt for every page</td></tr>
+    <tr><td>Calendar of events</td><td><code>calendar/calendar-documents.ts</code></td><td>A week × weekday matrix built from date ranges, exported to Word and PDF</td><td>The printed calendar is a grid; building the matrix once feeds both the screen and both files</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================== ENGINE 3 ============================== -->
+<section class="page">
+  <div class="engine-head"><div class="engine-num">3</div><div><h2>Interface &amp; Access</h2><div class="sub">Web Technologies · Member 3 · branch <code>engine-3-interface-access</code></div></div></div>
+  <p class="lead">Engine 3 is the screens for each role, the requests they send, and the guarantee that the server checks again. Nothing the browser says is trusted.</p>
+
+  <h3>Where it lives</h3>
+  <p class="files"><code>src/app/</code> (55 screens) <code>src/components/</code> (shell, sidebar, design system) <code>src/features/*/…-client.tsx</code> (forms) <code>src/proxy.ts</code> <code>src/lib/server-context.ts</code> <code>src/lib/supabase/</code> <code>src/app/globals.css</code></p>
+
+  <h3>What happens when a student clicks "Request hall ticket"</h3>
+  <ol>
+    <li><b>Proxy.</b> <code>src/proxy.ts</code> runs before every page. It refreshes the session cookie, and if there is no signed-in user it redirects to <code>/login?next=…</code>.</li>
+    <li><b>Page.</b> The server renders <code>/requests</code>. <code>requireContext()</code> calls <code>my_context()</code>, which returns who the user is, their roles and the modules they may read. A sign-in with no SIMS account goes to <code>/no-access</code>.</li>
+    <li><b>Form.</b> The client component checks the obvious things (term chosen, note under 500 characters) for a quick message.</li>
+    <li><b>Request.</b> It calls <code>supabase.rpc('svc_request_create', …)</code>. The request carries the user's signed token, never a user id the browser chose.</li>
+    <li><b>Server check.</b> The database function runs every check again (Engine 2) and either saves the row or raises an error.</li>
+    <li><b>Result.</b> Success shows a confirmation and refreshes the list; a refusal is shown in the database's own words in a red panel.</li>
+  </ol>
+
+  <h3>Screens per role</h3>
+  <table>
+    <tr><th>Role</th><th>Modules in the sidebar</th></tr>
+    <tr><td>Administrator</td><td>All 27 groups: reference data, structure, calendar, curriculum, students &amp; staff, admissions, registration, timetable, attendance, assessment &amp; results, feedback, mentoring, documents, announcements, users &amp; audit, fees, staff profile (15 sub-modules), reporting, schema screens</td></tr>
+    <tr><td>Faculty</td><td>Calendar, curriculum, students, registration, timetable, attendance, assessment, results, feedback, mentoring, announcements, My HR records, staff profile, reporting, activities</td></tr>
+    <tr><td>Student</td><td>Dashboard, My results, attendance, registration, grievances, certificates, hall ticket and graduation, My documents, announcements, fees, activities</td></tr>
+  </table>
+  <p>The sidebar is drawn from <code>my_context().readable_modules</code>. Hiding a link is only a convenience: if a student types the address of a staff page, the page's database calls are refused by row-level security, so the page shows nothing it should not.</p>
+
+  <h3>The interface itself</h3>
+  <ul>
+    <li><b>One design system.</b> Colours, type and spacing are tokens in <code>globals.css</code>; status colours (success, warning, danger, info) are named by meaning, not by colour.</li>
+    <li><b>Shared components.</b> Button, Card, Table, Badge, Input, PageHeader, StatTile, EmptyState and ErrorPanel in <code>src/components/ui</code>. The Manage panel (<code>admin-table-editor.tsx</code>) is a single component reused on 28 screens.</li>
+    <li><b>Designed edge states.</b> Loading skeleton, empty states, an error page with retry, a 404 page and a no-access page.</li>
+    <li><b>Works on a phone.</b> The sidebar becomes a drawer, tables scroll sideways, tabs scroll instead of wrapping.</li>
+    <li><b>Keyboard.</b> Ctrl K opens page search; every control has a visible focus ring.</li>
+  </ul>
+</section>
+
+<!-- ============================== ENGINE 4 ============================== -->
+<section class="page">
+  <div class="engine-head"><div class="engine-num">4</div><div><h2>Testing &amp; Validation</h2><div class="sub">Software Engineering &amp; SDLC · Member 4 · branch <code>engine-4-testing-validation</code></div></div></div>
+  <p class="lead">Engine 4 proves the other three work, records what failed and why, and keeps the version history and the report.</p>
+
+  <h3>Where it lives</h3>
+  <p class="files"><code>tests/unit/</code> <code>tests/db/</code> <code>tests/e2e/</code> <code>vitest.config.ts</code> <code>playwright.config.ts</code> <code>tools/validate/</code> <code>docs/RTM.md</code> <code>docs/project-guide/</code></p>
+
+  <h3>Test suites</h3>
+  <table>
+    <tr><th>Suite</th><th>Tool</th><th>Tests</th><th>What it proves</th><th>Run</th></tr>
+    <tr><td>Unit</td><td>Vitest</td><td>38</td><td>Sidebar visibility per role, formatting, calendar Word/PDF export, record names</td><td><code>npm run test:unit</code></td></tr>
+    <tr><td>Database</td><td>Vitest + PGlite</td><td>90</td><td>All 72 migrations apply; row-level security lets each role see only its rows; editing and uploads refuse out-of-scope writes; the demo data joins end to end</td><td><code>npm run test:db</code></td></tr>
+    <tr><td>End to end</td><td>Playwright</td><td>114</td><td>Every screen opens signed in, with real content and no console error; sign-in, wrong password, reset; create, edit and delete through the Manage panel; calendar downloads</td><td><code>npm run test:e2e</code></td></tr>
+  </table>
+  <p class="small">Latest run: 128 of 128 unit and database tests and 114 of 114 end-to-end tests passed. A separate crawl as all three roles opened 125 pages and every panel on them without an error.</p>
+
+  <h3>Boundary cases for the one rule</h3>
+  <table>
+    <tr><th>#</th><th>Input</th><th>Expected</th></tr>
+    <tr><td>T1</td><td>Student registered in the term, no holds</td><td>Request saved as SUBMITTED</td></tr>
+    <tr><td>T2</td><td>Student not registered in that term</td><td>Refused: needs a registration in that term</td></tr>
+    <tr><td>T3</td><td>Registration status SUBMITTED (not yet approved)</td><td>Refused: same reason as T2</td></tr>
+    <tr><td>T4</td><td>Active EXAMINATION hold</td><td>Refused: blocked by a fee hold (examination)</td></tr>
+    <tr><td>T5</td><td>Hold placed, then released</td><td>Accepted after release</td></tr>
+    <tr><td>T6</td><td>Second request while the first is open</td><td>Refused: an open request of this kind exists</td></tr>
+    <tr><td>T7</td><td>Another student's id sent by a student, straight to the API</td><td>Refused: not authorised</td></tr>
+    <tr><td>T8</td><td>HALL_TICKET hold placed after the request, before approval</td><td>Approval refused</td></tr>
+    <tr><td>T9</td><td>Rejection with an empty reason</td><td>Refused: a reason is required</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <div class="kicker" style="margin-top:6mm">Engine 4 · continued</div>
+  <h2>Defect log</h2>
+  <p class="lead">Found while reviewing and testing the project. Each entry records how it was found, the root cause, the fix and the retest.</p>
+  <table>
+    <tr><th>ID</th><th>Symptom</th><th>How found</th><th>Root cause</th><th>Fix</th><th>Retest</th></tr>
+    <tr><td>D-01</td><td>Faculty staff-profile pages logged HTTP 400 errors; some dropdowns stayed empty</td><td>Crawler signed in as faculty</td><td>Five tables used by staff-profile links had no entry in the lookup catalogue, so <code>admin_lookup_options</code> raised "Unknown lookup table"</td><td>Migration <code>072_admin_lookup_staff_profile.sql</code> adds the five</td><td>All five return labels; crawl clean</td></tr>
+    <tr><td>D-02</td><td>Faculty saw "Staff profile indexes" in the sidebar, but the page said "Not authorised"</td><td>Crawler as faculty</td><td>The sidebar checks the module at any scope; the database function demands GLOBAL scope</td><td><code>globalOnly</code> flag in <code>nav.ts</code>; plain-language message on the page</td><td>New unit test; faculty no longer sees the link</td></tr>
+    <tr><td>D-03</td><td>Seven detail pages (student records and documents, employee records and HR, fee account, receipt, audit entry) could not be reached</td><td>Crawler found no link to them</td><td>The pages existed, but no list linked to them</td><td>Links added in the student, employee, fee and audit lists</td><td>Crawler reaches and loads all seven</td></tr>
+    <tr><td>D-04</td><td>"Recent sign-ins" and the login audit were always empty</td><td>Visual review of Settings</td><td>The database had <code>auth_login_record</code>, <code>auth_failure_record</code> and <code>auth_logout_record</code>, but the app never called them</td><td>Called on sign-in, failed sign-in and sign-out</td><td>Rows appear in <code>login_audit</code></td></tr>
+    <tr><td>D-05</td><td>Sign-out sent the user to a different address</td><td>Code review</td><td>The redirect fell back to a fixed <code>localhost:3000</code></td><td>Redirect to the request's own origin</td><td>Sign-out on 127.0.0.1 stays on 127.0.0.1</td></tr>
+    <tr><td>D-06</td><td>Student and employee records showed "#1" for programme, scheme, campus</td><td>Visual review</td><td>Foreign key ids were printed raw</td><td><code>lookup-labels.ts</code> resolves names under the viewer's own permissions</td><td>Names shown; falls back to the number only if not visible</td></tr>
+    <tr><td>D-07</td><td>Build failed with no internet</td><td>Dev server error</td><td>Fonts were downloaded from Google at build time</td><td>Fonts bundled from npm</td><td>Builds offline</td></tr>
+    <tr><td>D-08</td><td>Demo seed failed on a second attempt (foreign key error)</td><td>Local setup</td><td>The seed uses fixed ids; a failed run uses up sequence numbers even after rollback</td><td>Demo data shipped as a snapshot loaded into a fresh database</td><td>Fresh start loads 225 tables, row counts match</td></tr>
+    <tr><td>D-09</td><td>Persona tool reported failure on a local database</td><td>Local setup</td><td>Local sign-up returns <code>{user: {id}}</code>, the tool expected <code>{id}</code></td><td>Reads both shapes</td><td>Accounts created</td></tr>
+    <tr><td>D-10</td><td>A database test failed at random</td><td>Test run</td><td>Building the embedded database took 13 s; the setup limit was 10 s</td><td>Setup limit 60 s</td><td>128 of 128 pass</td></tr>
+  </table>
+
+  <h3>Version control</h3>
+  <p><code>main</code> holds the integrated system that is demonstrated. Each member works on their engine branch and opens a pull request into <code>main</code>; Member 4 reviews, runs the tests and merges. Every branch has an <code>ENGINE.md</code> listing the files that engine owns and what it sends to and receives from the others.</p>
+</section>
+
+<!-- ============================== INTERFACES ============================== -->
+<section class="page">
+  <div class="kicker">7 · Interfaces between engines</div>
+  <h2>What each engine sends, and what if it sends nothing</h2>
+  <p class="lead">The gate question: <i>"What does Engine 2 send Engine 3, and what if it sends nothing?"</i></p>
+  <table>
+    <tr><th>From → To</th><th>What is sent</th><th>If it sends nothing, or fails</th></tr>
+    <tr><td>3 → 2</td><td>A function call with named arguments, e.g. <code>svc_request_create(p_kind, p_term_id, p_detail)</code>, plus the user's token</td><td>No token: Engine 2 sees no user and refuses with "Not authorised". Missing term: refused with the registration message.</td></tr>
+    <tr><td>2 → 3</td><td>On success, the new row's id or a reference number such as <code>HT-2026-000001</code>; on failure an error with a code (42501 not authorised, 22023 bad input, 45000 rule broken) and a message</td><td>Engine 3 shows the message in a red panel. An empty list shows an empty state, not a blank page.</td></tr>
+    <tr><td>2 → 1</td><td>INSERT / UPDATE statements inside the function, in one transaction</td><td>If any statement fails, the whole function rolls back: no half-saved request and no audit row without its request.</td></tr>
+    <tr><td>1 → 2</td><td>Rows, or a constraint or trigger error (e.g. fee hold active)</td><td>The error travels up through Engine 2 unchanged, so the user sees the database's reason.</td></tr>
+    <tr><td>3 ← 1 (reads)</td><td>Pages read tables directly; row-level security filters the rows</td><td>No rows: the screen says "No … visible to you", it never shows another person's data.</td></tr>
+    <tr><td>1, 2, 3 → 4</td><td>Test results, the crawl report, the audit trail</td><td>A failing test blocks the merge into <code>main</code>.</td></tr>
+  </table>
+
+  <div class="keep"><div class="kicker" style="margin-top:6mm">8 · Integration Map</div>
+  <h2>Where each subject shows up</h2>
+  <table>
+    <tr><th>Subject</th><th>What is visible</th><th>Files</th></tr>
+    <tr><td>Database Management Systems</td><td>225 tables, keys, 240 CHECKs, 214 triggers, 643 policies, transactions inside every write function, views for reporting</td><td><code>supabase/migrations/</code></td></tr>
+    <tr><td>Data Structures &amp; Programming</td><td>Hierarchy graph, ranked search, set-based menu filter, calendar matrix; rules as numbered steps in PL/pgSQL</td><td><code>hierarchy.ts</code>, <code>command-palette.tsx</code>, <code>nav.ts</code>, <code>calendar-documents.ts</code>, migration <code>021</code></td></tr>
+    <tr><td>Web Technologies</td><td>Role-based pages, server rendering, requests to the API, sessions, a second check on the server, responsive layout</td><td><code>src/app/</code>, <code>src/proxy.ts</code>, <code>src/components/</code></td></tr>
+    <tr><td>Software Engineering &amp; SDLC</td><td>Requirements trace (RTM), 242 tests, defect log, Git branches, documentation</td><td><code>tests/</code>, <code>docs/RTM.md</code>, this guide</td></tr>
+    <tr><td>Object-Oriented Programming</td><td>Modules with one responsibility, typed interfaces (<code>SimsContext</code>, <code>NavItem</code>), one reusable editor across 28 screens, error boundaries and error panels</td><td><code>src/lib/context.ts</code>, <code>src/features/admin/admin-table-editor.tsx</code>, <code>src/app/(app)/error.tsx</code></td></tr>
+  </table></div>
+</section>
+
+<!-- ============================== GATES ============================== -->
+<section class="page">
+  <div class="kicker">9 · Gate preparation</div>
+  <h2>What to bring to each gate</h2>
+  <table>
+    <tr><th>Gate</th><th>Marks</th><th>Bring</th><th>CO</th></tr>
+    <tr><td>Gate 0 · Understand</td><td>5</td><td>Who has the problem (exam section, fee office); how hall tickets are issued now; scope; Integration Map v1 (page 8)</td><td>CO1</td></tr>
+    <tr><td>Gate 1 · Requirements</td><td>10</td><td>FR list with ids (FR-01 request, FR-02 registration check, FR-03 hold check, FR-04 decide, FR-05 issue number, FR-06 audit …); limits; how we know it works (T1–T9); user stories per role</td><td>CO2</td></tr>
+    <tr><td>Gate 2 · Design</td><td>10</td><td>Architecture (page 3); ER diagram (page 4); interfaces (page 8); the rule as numbered steps (page 5); for Theme 1: where each rule is checked (form, code, database)</td><td>CO3</td></tr>
+    <tr><td>Gate 3 · Build &amp; test</td><td>15</td><td>Four engines running (<code>npm run demo</code>); each member's own test results; engines talking (a refused request shown end to end); KPI numbers</td><td>CO4</td></tr>
+    <tr><td>Gate 4 · Fix &amp; close</td><td>10</td><td>Defect log with root causes (page 7); retests; whole system for all three roles; report and viva</td><td>CO5</td></tr>
+  </table>
+  <p class="small"><b>KPIs for this project:</b> rule checked in the database, not only the form: 100% of write paths. Reason shown to the user on refusal: 100% (the database message is displayed). Pages loading without error for all three roles: 125 of 125.</p>
+
+  <h3>Viva questions per engine, at the four levels</h3>
+  <table class="qa">
+    <tr><th>Level</th><th>Question</th><th>Answer in one breath</th></tr>
+    <tr><td colspan="3" style="background:var(--soft);font-weight:600">Engine 1 · Data &amp; Integrity</td></tr>
+    <tr><td>Basic</td><td>What stops a registration for a student who does not exist?</td><td>The foreign key from registration to enrolment, and from enrolment to student.</td></tr>
+    <tr><td>Apply</td><td>Insert a registration directly while a fee hold is active. What happens?</td><td>Trigger <code>sims_guard_term_registration_hold</code> raises "Registration is blocked by a fee hold".</td></tr>
+    <tr><td>Analyze</td><td>Where could bad data still get in?</td><td>Through a privileged function that skips a check; that is why functions are tested against the policies.</td></tr>
+    <tr><td>Decision</td><td>Why not one big student table?</td><td>Holds, registrations and requests repeat per student; merging them would copy the student on every row and lose history.</td></tr>
+    <tr><td colspan="3" style="background:var(--soft);font-weight:600">Engine 2 · Logic &amp; Rule</td></tr>
+    <tr><td>Basic</td><td>What does the hall ticket rule check?</td><td>Permission, approved registration in the term, no examination hold, no open request; again at approval, no hall ticket hold.</td></tr>
+    <tr><td>Apply</td><td>Run it on paper for a student with a hold and no registration.</td><td>It stops at step 2 and reports the registration only. That is the known weak point.</td></tr>
+    <tr><td>Analyze</td><td>Give an input that gives a wrong answer.</td><td>A student with two problems sees one reason; a student at 40% attendance still gets a ticket.</td></tr>
+    <tr><td>Decision</td><td>Why put rules in the database, not in TypeScript?</td><td>Every path (app, API, script) passes through the database; a rule in the app can be skipped.</td></tr>
+    <tr><td colspan="3" style="background:var(--soft);font-weight:600">Engine 3 · Interface &amp; Access</td></tr>
+    <tr><td>Basic</td><td>How does the app know who is signed in?</td><td>The session cookie; on each page the server calls <code>my_context()</code>.</td></tr>
+    <tr><td>Apply</td><td>A student types <code>/admin/users</code>. What happens?</td><td>No link in the sidebar; the page's queries are refused by row-level security, so it shows nothing private.</td></tr>
+    <tr><td>Analyze</td><td>What if the form's check is removed?</td><td>Nothing changes for correctness; only the message comes later, from the database.</td></tr>
+    <tr><td>Decision</td><td>Why server rendering, not a single-page app?</td><td>Data is fetched with the user's session on the server; nothing unseen is sent to the browser.</td></tr>
+    <tr><td colspan="3" style="background:var(--soft);font-weight:600">Engine 4 · Testing &amp; Validation</td></tr>
+    <tr><td>Basic</td><td>How many tests, and what kinds?</td><td>242: 38 unit, 90 database, 114 end to end.</td></tr>
+    <tr><td>Apply</td><td>Show a test that proves the rule cannot be skipped.</td><td>The database suite calls functions as a student on another student's id and expects a refusal.</td></tr>
+    <tr><td>Analyze</td><td>Pick one defect and explain the root cause.</td><td>D-01: the lookup catalogue was written by hand and missed five tables.</td></tr>
+    <tr><td>Decision</td><td>Why test on an embedded database, not the real one?</td><td>Fast, repeatable, and it never touches real data; the end-to-end suite covers the real stack.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== RUN ============================== -->
+<section class="page">
+  <div class="kicker">10 · Running the project</div>
+  <h2>One command</h2>
+  <p class="lead">Needs Node.js 20 or later and Docker Desktop (running).</p>
+  <div class="box">
+    <p><code>git clone https://github.com/Rounak-M/CampusERP.git</code></p>
+    <p><code>cd CampusERP</code></p>
+    <p><code>npm install</code></p>
+    <p style="margin:0"><code>npm run demo</code></p>
+  </div>
+  <p><code>npm run demo</code> starts a local Supabase database in Docker, builds it from the migrations, loads the demo data and the three accounts the first time, writes <code>.env.local</code>, and opens the site at <b>http://localhost:3000</b>. The first run downloads the database images and takes a few minutes.</p>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>npm run demo</code></td><td>Start the database and the site</td></tr>
+    <tr><td><code>npm run demo:reset</code></td><td>Rebuild the database and reload the demo data</td></tr>
+    <tr><td><code>npm run demo:stop</code></td><td>Stop the database</td></tr>
+    <tr><td><code>npm test</code></td><td>Unit and database tests</td></tr>
+    <tr><td><code>npm run test:e2e</code></td><td>Browser tests (set <code>SIMS_TEST_EMAIL</code> and <code>SIMS_TEST_PASSWORD</code> first)</td></tr>
+  </table>
+
+  <h3>Accounts</h3>
+  <table>
+    <tr><th>Email</th><th>Role</th><th>Password</th></tr>
+    <tr><td><code>sims.test.admin@gmail.com</code></td><td>Administrator</td><td rowspan="3"><code>SimsTest@2026</code></td></tr>
+    <tr><td><code>sims.test.employee@gmail.com</code></td><td>Faculty (employee DEMO-E001, Anita Rao)</td></tr>
+    <tr><td><code>sims.test.student@gmail.com</code></td><td>Student (DEMO-S001, Asha Rao)</td></tr>
+  </table>
+
+  <h3>A five-minute demo for the gate</h3>
+  <ol>
+    <li>Sign in as the student. Show the dashboard (attendance, classes today), then <i>Hall ticket and graduation</i>.</li>
+    <li>Sign in as the administrator. Under <i>Fees → Holds</i>, place an EXAMINATION hold on the student's account.</li>
+    <li>Back as the student, request a hall ticket: it is refused with the hold reason. That is the rule checked in the database.</li>
+    <li>Release the hold, request again: accepted. As administrator, approve and issue it: the number <code>HT-2026-…</code> appears.</li>
+    <li>Open <i>Audit log</i>: every step is recorded with who did it and when.</li>
+  </ol>
+  <p class="small">The orientation's AI policy: you may use AI, but you may not submit code you cannot explain. Each member should be able to walk through their engine's files listed in this guide line by line.</p>
+</section>
+
+</body>
+</html>
