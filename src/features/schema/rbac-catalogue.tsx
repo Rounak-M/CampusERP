@@ -65,7 +65,7 @@ export function RbacCatalogue({ module, resources, permissions, grants, errors }
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Access modules" value={formatNumber(module ? 1 : 0)} />
         <StatTile label="Resources" value={formatNumber(resources.length)} />
         <StatTile label="Permissions" value={formatNumber(permissions.length)} />
@@ -73,13 +73,13 @@ export function RbacCatalogue({ module, resources, permissions, grants, errors }
       </div>
 
       {errors.length > 0 ? (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">
+        <div className="rounded-lg border border-warning-border bg-warning-soft p-4 text-sm text-warning" role="status">
           Some parts of the registration could not be read: {errors.join('; ')}
         </div>
       ) : null}
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Access module</h3>
+        <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Access module</h3>
         {module === null ? (
           <EmptyState title="No access module" description="The STAFF_PROFILE access module could not be read." />
         ) : (
@@ -97,7 +97,7 @@ export function RbacCatalogue({ module, resources, permissions, grants, errors }
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Access resources</h3>
+        <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Access resources</h3>
         {resources.length === 0 ? (
           <EmptyState title="No resources" description="No resource is registered under this module." />
         ) : (
@@ -123,7 +123,7 @@ export function RbacCatalogue({ module, resources, permissions, grants, errors }
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Permissions</h3>
+        <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Permissions</h3>
         {permissions.length === 0 ? (
           <EmptyState title="No permissions" description="No permission carries the STAFF_PROFILE. prefix." />
         ) : (
@@ -151,7 +151,7 @@ export function RbacCatalogue({ module, resources, permissions, grants, errors }
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Roles holding them</h3>
+        <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Roles holding them</h3>
         {grants.length === 0 ? (
           <EmptyState title="No grants" description="No active role assignment holds a staff-profile permission." />
         ) : (

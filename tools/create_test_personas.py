@@ -214,7 +214,11 @@ def signup(url: str, key: str, email: str, password: str) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             payload = json.loads(response.read().decode("utf-8"))
-            return bool(payload.get("id")), payload.get("id", "")
+            # A project that confirms addresses answers with the user itself; one
+            # that confirms automatically (a local stack) answers with a session
+            # whose `user` carries the id.
+            user_id = payload.get("id") or (payload.get("user") or {}).get("id", "")
+            return bool(user_id), user_id
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8")[:200]
         return False, f"HTTP {exc.code}: {detail}"

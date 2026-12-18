@@ -95,7 +95,7 @@ export function ServiceRequestForm({ terms }: { terms: Term[] }) {
         <Textarea id="svc-detail" value={detail} onChange={(e) => setDetail(e.target.value)} maxLength={500} />
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy || (kind === 'HALL_TICKET' && !termId)}>
         {busy ? 'Submitting…' : 'Submit the request'}
       </Button>
@@ -138,7 +138,7 @@ function DecideControl({ request }: { request: ServiceRequest }) {
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex flex-wrap gap-2">
             {actions.map((a) => (
               <Button key={a} size="sm" variant={a === 'REJECT' ? 'destructive' : 'default'} onClick={() => decide(a)} disabled={busy || (a === 'REJECT' && !remarks.trim())}>
@@ -171,7 +171,7 @@ function CancelControl({ request }: { request: ServiceRequest }) {
   return (
     <div className="space-y-2">
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" variant="ghost" onClick={cancel} disabled={busy}>
         {busy ? 'Cancelling…' : 'Cancel'}
       </Button>

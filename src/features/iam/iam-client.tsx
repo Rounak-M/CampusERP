@@ -174,7 +174,7 @@ export function AccountStatusControl({ userId, status }: { userId: number; statu
         </Button>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <p className="text-xs text-muted-foreground">Current status: {humanise(status)}</p>
     </div>
   );
@@ -251,7 +251,7 @@ export function AssignRoleForm({
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={assign} disabled={busy || !role || (needsEntity && entityId === '')}>
         {busy ? 'Assigning…' : 'Assign the role'}
       </Button>
@@ -278,7 +278,7 @@ export function RevokeRoleButton({ assignmentId }: { assignmentId: number }) {
         aria-label="Reason for revoking this role"
       />
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" variant="ghost" onClick={revoke} disabled={busy}>
         {busy ? 'Revoking…' : 'Revoke'}
       </Button>
@@ -320,7 +320,7 @@ export function LinkPersonForm({ userId }: { userId: number }) {
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={link} disabled={busy || (studentNumber.trim() === '' && employeeNumber.trim() === '')}>
         {busy ? 'Linking…' : 'Link the account'}
       </Button>
@@ -431,7 +431,7 @@ export function OverrideForm({
       </div>
 
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={save} disabled={busy || !ready}>
         {busy ? 'Saving…' : 'Record the override'}
       </Button>
@@ -503,7 +503,7 @@ function OverrideRow({ override }: { override: PermissionOverride }) {
               aria-label="Reason for ending this override"
             />
             {error ? <ErrorPanel message={error} /> : null}
-            {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+            {notice ? <p className="text-sm text-success">{notice}</p> : null}
             <Button size="sm" variant="ghost" onClick={end} disabled={busy}>
               {busy ? 'Ending…' : 'End override'}
             </Button>
@@ -559,7 +559,7 @@ export function ProvisionUserForm() {
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={provision} disabled={busy || email.trim() === ''}>
         {busy ? 'Provisioning…' : 'Provision the account'}
       </Button>

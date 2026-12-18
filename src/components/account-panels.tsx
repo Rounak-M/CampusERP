@@ -211,7 +211,7 @@ export function MfaPanel() {
         <CardContent className="space-y-4">
           {error && <ErrorPanel message={error} />}
           {notice && (
-            <p className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>
+            <p className="rounded-md border border-success-border bg-success-soft p-3 text-sm text-success">{notice}</p>
           )}
 
           {loading ? (
@@ -314,7 +314,7 @@ export function MfaPanel() {
 
           {newCodes && newCodes.length > 0 && (
             <div className="rounded-md border border-border bg-muted p-3">
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <p className="mb-2 text-xs font-medium text-muted-foreground">
                 Save these now — they are not shown again
               </p>
               <ul className="grid grid-cols-2 gap-1 font-mono text-sm">

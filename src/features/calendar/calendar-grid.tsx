@@ -65,13 +65,13 @@ export type GridTermSchedule = {
 function dayCellClass(category: string): string {
   switch (category) {
     case 'HOLIDAY':
-      return 'bg-red-100 text-red-800';
+      return 'bg-danger-soft text-danger';
     case 'MARKS_DISPLAY':
-      return 'bg-amber-100 text-amber-900';
+      return 'bg-warning-soft text-warning';
     case 'REMEDIAL_CLASS':
-      return 'bg-sky-100 text-sky-900';
+      return 'bg-info-soft text-info';
     case 'MAKEUP_EXAM':
-      return 'bg-emerald-100 text-emerald-900';
+      return 'bg-success-soft text-success';
     case 'MINOR_EXAM':
       return 'bg-purple-100 text-purple-900';
     default:
@@ -80,10 +80,10 @@ function dayCellClass(category: string): string {
 }
 
 const LEGEND: { label: string; className: string }[] = [
-  { label: 'Holiday', className: 'bg-red-100 text-red-800' },
-  { label: 'Marks / attendance display', className: 'bg-amber-100 text-amber-900' },
-  { label: 'Remedial classes', className: 'bg-sky-100 text-sky-900' },
-  { label: 'Make-up minor exam', className: 'bg-emerald-100 text-emerald-900' },
+  { label: 'Holiday', className: 'bg-danger-soft text-danger' },
+  { label: 'Marks / attendance display', className: 'bg-warning-soft text-warning' },
+  { label: 'Remedial classes', className: 'bg-info-soft text-info' },
+  { label: 'Make-up minor exam', className: 'bg-success-soft text-success' },
   { label: 'Minor exam', className: 'bg-purple-100 text-purple-900' },
   { label: 'Working day', className: '' },
 ];

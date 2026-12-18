@@ -164,7 +164,7 @@ export default async function RegistrationPage({
 
       {offeringId !== null && (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatTile label="Registered students" value={formatNumber(roster.data.length)} />
             <StatTile label="Registrations" value={formatNumber(rawRegistrations.data.length)} />
             <StatTile label="Course registrations" value={formatNumber(courseRows.length)} />
@@ -328,7 +328,7 @@ export default async function RegistrationPage({
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-sm">{value}</dd>
     </div>
   );

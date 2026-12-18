@@ -1,36 +1,93 @@
+import { BookOpenCheck, CalendarCheck, CircleDollarSign, ClipboardList, GraduationCap, LayoutGrid, ListChecks, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { loadDashboardStats, loadStudentDashboard, readableModuleList } from '@/features/dashboard-stats';
-import { formatMoney, formatNumber, formatPercent, formatTime } from '@/lib/format';
+import { displayName, formatMoney, humanise, formatNumber, formatPercent, formatTime } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
 
+const BAR_TONE: Record<string, string> = {
+  success: 'bg-success',
+  warning: 'bg-[#c98a1e]',
+  destructive: 'bg-danger',
+  info: 'bg-info',
+  muted: 'bg-border-strong',
+  default: 'bg-primary',
+  secondary: 'bg-border-strong',
+  outline: 'bg-border-strong',
+};
+
 function StatusBreakdown({ title, rows }: { title: string; rows: { label: string; n: number }[] }) {
+  const total = rows.reduce((a, r) => a + r.n, 0);
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="flex-row items-baseline justify-between">
         <CardTitle>{title}</CardTitle>
+        {rows.length > 0 ? <span className="text-xs tabular-nums text-muted-foreground">{formatNumber(total)} total</span> : null}
       </CardHeader>
       <CardContent>
         {rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">No data visible to you.</p>
         ) : (
-          <ul className="space-y-2">
-            {rows.map((r) => (
-              <li key={r.label} className="flex items-center justify-between gap-3">
-                <Badge variant={statusVariant(r.label)}>{r.label}</Badge>
-                <span className="font-medium tabular-nums">{formatNumber(r.n)}</span>
-              </li>
-            ))}
+          <ul className="space-y-3">
+            {rows.map((r) => {
+              const tone = statusVariant(r.label) ?? 'muted';
+              const share = total > 0 ? (100 * r.n) / total : 0;
+              return (
+                <li key={r.label}>
+                  <div className="flex items-center justify-between gap-3">
+                    <Badge variant={tone}>{r.label}</Badge>
+                    <span className="text-sm font-medium tabular-nums">{formatNumber(r.n)}</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+                    <div className={`h-full rounded-full ${BAR_TONE[tone] ?? 'bg-primary'}`} style={{ width: `${Math.max(share, 2)}%` }} />
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </CardContent>
     </Card>
+  );
+}
+
+/** Monthly collections as a simple column chart, with the figures written out. */
+function monthLabel(value: string): string {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+function CollectionChart({ rows }: { rows: { month: string; collected: number; payments: number }[] }) {
+  const max = Math.max(...rows.map((r) => r.collected), 1);
+  if (rows.every((r) => r.collected === 0)) {
+    return <EmptyState title="No fees collected in the last six months" description="Payments appear here month by month as they are recorded." />;
+  }
+  return (
+    <div>
+      <div className="flex h-44 items-end gap-3" role="img" aria-label="Fee collected per month">
+        {rows.map((m) => (
+          <div key={m.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
+            <span className="truncate text-[11px] tabular-nums text-muted-foreground">{formatMoney(m.collected)}</span>
+            <div className="w-full max-w-12 rounded-t-[4px] bg-primary" style={{ height: `${Math.max((100 * m.collected) / max, 2)}%` }} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-2 flex gap-3 border-t border-border pt-2">
+        {rows.map((m) => (
+          <div key={m.month} className="min-w-0 flex-1 text-center">
+            <div className="truncate text-xs font-medium">{monthLabel(m.month)}</div>
+            <div className="truncate text-[11px] text-muted-foreground">{formatNumber(m.payments)} payments</div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -45,12 +102,12 @@ export default async function DashboardPage() {
 
     return (
       <>
-        <PageHeader title={`Welcome, ${ctx.username}`} description="Your attendance, classes and results at a glance." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatTile label="Overall attendance" value={overall === null ? '—' : formatPercent(overall)} />
-          <StatTile label="Classes attended" value={`${formatNumber(totalPresent)} / ${formatNumber(totalConducted)}`} />
-          <StatTile label="Classes today" value={formatNumber(student.today.length)} />
-          <StatTile label="Published results" value={formatNumber(student.results.length)} />
+        <PageHeader title={`Welcome, ${displayName(ctx.username)}`} description="Your attendance, classes and results at a glance." />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <StatTile icon={<CalendarCheck />} label="Overall attendance" value={overall === null ? '—' : formatPercent(overall)} />
+          <StatTile icon={<ListChecks />} label="Classes attended" value={`${formatNumber(totalPresent)} / ${formatNumber(totalConducted)}`} />
+          <StatTile icon={<BookOpenCheck />} label="Classes today" value={formatNumber(student.today.length)} />
+          <StatTile icon={<Trophy />} label="Published results" value={formatNumber(student.results.length)} />
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -96,8 +153,8 @@ export default async function DashboardPage() {
               ) : (
                 <ul className="space-y-2">
                   {student.today.map((t, i) => (
-                    <li key={`${t.course}-${i}`} className="flex items-center justify-between gap-3 text-sm">
-                      <span>{t.course}</span>
+                    <li key={`${t.course}-${i}`} className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 text-sm">
+                      <span className="font-medium">{t.course}</span>
                       <span className="text-muted-foreground">
                         {formatTime(t.start)} – {formatTime(t.end)}
                         {t.room ? ` · ${t.room}` : ''}
@@ -111,8 +168,8 @@ export default async function DashboardPage() {
         </div>
 
         <div className="mt-6">
-          <Link href="/my-results" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-            View my results →
+          <Link href="/my-results" className={buttonVariants({ variant: 'outline' })}>
+            View my results
           </Link>
         </div>
       </>
@@ -125,31 +182,35 @@ export default async function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={`Welcome, ${ctx.username}`}
-        description="Institutional overview. Every figure is scoped by your role and enforced by the database."
+        title={`Welcome, ${displayName(ctx.username)}`}
+        description="An overview of the institution. Every figure is limited to what your role can see."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile
+          icon={<ClipboardList />}
           label="Applications"
           value={formatNumber(stats.applications.reduce((a, r) => a + r.n, 0))}
-          hint={`${stats.applications.length} statuses`}
+          hint={`${stats.applications.length} ${stats.applications.length === 1 ? 'status' : 'statuses'}`}
         />
         <StatTile
+          icon={<GraduationCap />}
           label="Term registrations"
           value={formatNumber(stats.registrations.reduce((a, r) => a + r.n, 0))}
-          hint={`${stats.registrations.length} statuses`}
+          hint={`${stats.registrations.length} ${stats.registrations.length === 1 ? 'status' : 'statuses'}`}
         />
         <StatTile
+          icon={<CircleDollarSign />}
           label="Fee outstanding"
           value={formatMoney(stats.feeOutstanding?.balance ?? 0)}
           tone={(stats.feeOutstanding?.balance ?? 0) > 0 ? 'warning' : 'default'}
           hint={`${formatNumber(stats.feeOutstanding?.overdue_assessments ?? 0)} overdue`}
         />
         <StatTile
+          icon={<LayoutGrid />}
           label="Modules readable"
           value={formatNumber(modules.length)}
-          hint={modules.slice(0, 3).join(', ') || 'none'}
+          hint={modules.slice(0, 3).map(humanise).join(', ') || 'none'}
         />
       </div>
 
@@ -169,24 +230,7 @@ export default async function DashboardPage() {
             {stats.feeCollection.length === 0 ? (
               <p className="text-sm text-muted-foreground">No collections visible to you.</p>
             ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Month</TableHead>
-                    <TableHead className="text-right">Collected</TableHead>
-                    <TableHead className="text-right">Payments</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {stats.feeCollection.map((m) => (
-                    <TableRow key={m.month}>
-                      <TableCell>{m.month}</TableCell>
-                      <TableCell className="text-right tabular-nums">{formatMoney(m.collected)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{formatNumber(m.payments)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+              <CollectionChart rows={stats.feeCollection} />
             )}
           </CardContent>
         </Card>

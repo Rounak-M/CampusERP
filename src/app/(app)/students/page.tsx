@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -154,7 +155,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
         description="Add, edit and remove student records and the programme enrolments that place them on a curriculum. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Students" value={formatNumber(studentsResult.data.length)} hint={`${activeStudents} active`} />
         <StatTile label="Enrolments" value={formatNumber(enrolmentsResult.data.length)} hint={`${activeEnrolments} active`} />
         <StatTile label="Programmes" value={formatNumber(programmeOptions.length)} />
@@ -193,6 +194,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
                     <TableHead>Admitted</TableHead>
                     <TableHead>Programme</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Open</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -202,7 +204,9 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
                       <TableRow key={s.student_id}>
                         <TableCell className="font-medium">{s.student_number}</TableCell>
                         <TableCell>
-                          <div>{s.display_name}</div>
+                          <Link href={`/students/${s.student_id}/records`} className="font-medium text-primary underline-offset-4 hover:underline">
+                            {s.display_name}
+                          </Link>
                           {s.university_seat_number ? (
                             <div className="text-xs text-muted-foreground">Seat {s.university_seat_number}</div>
                           ) : null}
@@ -228,6 +232,12 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
                         </TableCell>
                         <TableCell>
                           <Badge variant={statusVariant(s.student_status)}>{s.student_status}</Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <div className="flex justify-end gap-3 text-[13px] font-medium">
+                            <Link href={`/students/${s.student_id}/records`} className="text-primary hover:underline">Records</Link>
+                            <Link href={`/students/${s.student_id}/documents`} className="text-primary hover:underline">Documents</Link>
+                          </div>
                         </TableCell>
                       </TableRow>
                     );

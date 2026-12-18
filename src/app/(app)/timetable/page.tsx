@@ -118,7 +118,7 @@ export default async function TimetablePage({
 
       {offeringId !== null && (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatTile label="Teaching sections" value={formatNumber(sections.data.length)} />
             <StatTile label="Weekly entries" value={formatNumber(entries.data.length)} />
             <StatTile label="Time slots" value={formatNumber(gridRows.length)} />
@@ -210,7 +210,7 @@ export default async function TimetablePage({
               ) : (
                 <ul className="space-y-4">
                   {sections.data.map((s) => (
-                    <li key={s.course_offering_section_id} className="rounded-lg border border-border p-4">
+                    <li key={s.course_offering_section_id} className="rounded-lg border border-border p-4 bg-card">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <div className="text-sm font-medium">{s.course_label}</div>
@@ -225,7 +225,7 @@ export default async function TimetablePage({
                         <GenerateSessionsButton sectionId={s.course_offering_section_id} label={s.section_code} />
                       </div>
                       <div className="mt-3">
-                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Faculty</p>
+                        <p className="text-xs font-medium text-muted-foreground">Faculty</p>
                         <div className="mt-1">
                           <SectionAssignments sectionId={s.course_offering_section_id} />
                         </div>

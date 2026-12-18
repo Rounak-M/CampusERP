@@ -160,7 +160,7 @@ export function GrievanceSubmitForm({ categories, departments }: { categories: L
         <Textarea id="grievance-description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={5000} />
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy || !categoryId || !subject.trim() || !description.trim()}>
         {busy ? 'Submitting…' : 'Submit grievance'}
       </Button>
@@ -202,7 +202,7 @@ function RespondControl({ grievance }: { grievance: MyGrievance }) {
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex gap-2">
             {canClose ? (
               <Button size="sm" onClick={() => respond('CLOSE')} disabled={busy}>
@@ -461,13 +461,13 @@ export function GrievanceDesk() {
               <p className="whitespace-pre-wrap text-sm">{detail.description}</p>
               {detail.resolution ? (
                 <div className="rounded-md border border-border p-3 text-sm">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Resolution</p>
+                  <p className="text-xs font-medium text-muted-foreground">Resolution</p>
                   <p className="mt-1 whitespace-pre-wrap">{detail.resolution}</p>
                 </div>
               ) : null}
 
               <div className="space-y-2">
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">History</p>
+                <p className="text-xs font-medium text-muted-foreground">History</p>
                 {detail.actions.length === 0 ? (
                   <p className="text-sm text-muted-foreground">No actions recorded yet.</p>
                 ) : (
@@ -522,7 +522,7 @@ export function GrievanceDesk() {
                     </div>
                   ) : null}
                   {error ? <ErrorPanel message={error} /> : null}
-                  {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+                  {notice ? <p className="text-sm text-success">{notice}</p> : null}
                   <Button onClick={act} disabled={busy}>
                     {busy ? 'Saving…' : 'Record the action'}
                   </Button>

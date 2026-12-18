@@ -19,7 +19,7 @@ import { MARK_STATUSES, type AssessmentEventRow, type AssessmentOffering, type A
 function ErrorText({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+    <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
       {message}
     </p>
   );
@@ -170,12 +170,12 @@ export function MarksEntryForm({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b">
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Student</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Number</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Marks</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Reduced</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Remarks</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Student</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Number</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Marks</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Reduced</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Remarks</th>
             </tr>
           </thead>
           <tbody>

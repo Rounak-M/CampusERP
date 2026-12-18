@@ -68,7 +68,7 @@ export function CertificateRequestForm({ types }: { types: Lookup[] }) {
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy || !typeId || purpose.trim().length < 3}>
         {busy ? 'Submitting…' : 'Request the certificate'}
       </Button>
@@ -108,12 +108,12 @@ function DecideControl({ request }: { request: CertificateRequest }) {
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex gap-2">
             <Button size="sm" onClick={() => decide(true)} disabled={busy}>
               Approve
             </Button>
-            <Button size="sm" variant="destructive" onClick={() => decide(false)} disabled={busy || !remarks.trim()}>
+            <Button size="sm" variant="danger-outline" onClick={() => decide(false)} disabled={busy || !remarks.trim()}>
               Reject
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
@@ -177,7 +177,7 @@ function IssueControl({ request }: { request: CertificateRequest }) {
             <Input id={`cert-checksum-${request.certificate_request_id}`} value={checksum} onChange={(e) => setChecksum(e.target.value)} maxLength={64} />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex gap-2">
             <Button size="sm" onClick={issue} disabled={busy || !number.trim() || !file}>
               Issue
@@ -210,7 +210,7 @@ function CancelControl({ request }: { request: CertificateRequest }) {
   return (
     <div className="space-y-2">
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" variant="ghost" onClick={cancel} disabled={busy}>
         {busy ? 'Cancelling…' : 'Cancel'}
       </Button>

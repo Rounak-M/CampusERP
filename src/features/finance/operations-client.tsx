@@ -100,15 +100,15 @@ export function HoldPanel({
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Type</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Reason</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Placed</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Type</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Reason</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Placed</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -333,16 +333,16 @@ function BenefitTable({ extras, items }: { extras: AccountExtras; items: Assessm
   return (
     <div className="space-y-2">
       <ReadError message={error} />
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Benefit</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Kind</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Value</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Applied</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Benefit</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Kind</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Value</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Applied</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -533,16 +533,16 @@ function AdjustmentTable({ extras }: { extras: AccountExtras }) {
   return (
     <div className="space-y-2">
       <ReadError message={error} />
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Number</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Type</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Amount</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Reason</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Number</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Type</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Amount</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Reason</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -620,17 +620,17 @@ function PenaltyTable({ extras }: { extras: AccountExtras }) {
   return (
     <div className="space-y-2">
       <ReadError message={error} />
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Date</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Reason</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Amount</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Waived</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Net</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Date</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Reason</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Amount</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Waived</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Net</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -729,16 +729,16 @@ export function RefundPanel({
 
       <RefundRequestForm account={account} payments={payments} />
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Request</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Date</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Requested</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Approved</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Request</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Date</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Requested</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Approved</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -1031,17 +1031,17 @@ export function InstalmentPanel({
         </Button>
       </form>
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Assessment</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">No.</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Due</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Amount</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Paid</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Assessment</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">No.</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Due</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Amount</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Paid</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>

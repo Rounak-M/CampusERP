@@ -15,6 +15,12 @@ export type NavItem = {
   employeeOnly?: boolean;
   /** also shown to a linked student even without the module (the feature authorises students by identity) */
   alsoStudent?: boolean;
+  /**
+   * The page reads through a function that demands the permission at GLOBAL
+   * scope (`sims_private.can_global`), so a department- or self-scoped reader
+   * of the module would only ever be refused. Shown to GLOBAL-scope roles only.
+   */
+  globalOnly?: boolean;
 };
 
 /** A sidebar section. Groups follow the schema's numbered module structure (see SIMS-DatabaseWithoutLessonPlan.sql). */
@@ -189,7 +195,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     id: 'staff-index',
     label: '38 · Staff profile performance indexes',
-    items: [{ href: '/schema/38', label: 'Staff profile indexes', module: ['STAFF_PROFILE', 'IAM'] }],
+    items: [{ href: '/schema/38', label: 'Staff profile indexes', module: ['STAFF_PROFILE', 'IAM'], globalOnly: true }],
   },
   {
     id: 'integrity',
@@ -215,6 +221,7 @@ function itemVisible(i: NavItem, ctx: SimsContext, mods: ReadonlySet<string>): b
   if (i.studentOnly) return ctx.student_id !== null;
   if (i.employeeOnly) return ctx.employee_id !== null;
   if (!i.module) return true;
+  if (i.globalOnly && !ctx.roles.some((r) => r.scope_type === 'GLOBAL')) return false;
   const readable = Array.isArray(i.module) ? i.module.some((m) => mods.has(m)) : mods.has(i.module);
   return readable || (i.alsoStudent === true && ctx.student_id !== null);
 }

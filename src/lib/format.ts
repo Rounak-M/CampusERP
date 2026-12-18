@@ -80,3 +80,17 @@ export function initials(name: string | null | undefined): string {
   if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
   return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
 }
+
+/**
+ * A sign-in name as a person's name: `asha.rao@college.edu` becomes
+ * "Asha Rao". A name that is not an email address is returned as it is.
+ */
+export function displayName(username: string): string {
+  if (!username.includes('@')) return username;
+  const local = username.split('@')[0] ?? username;
+  return local
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}

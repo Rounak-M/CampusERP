@@ -160,7 +160,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Sea
         description="Add, edit and remove the calendars, their weeks, days and holidays, the term schedules and the academic years, terms, semesters and teaching slots behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Calendars" value={formatNumber(calendars.data.length)} />
         <StatTile label="Academic years" value={formatNumber(years.data.length)} />
         <StatTile label="Terms" value={formatNumber(terms.data.length)} />

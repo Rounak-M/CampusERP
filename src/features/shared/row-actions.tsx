@@ -53,7 +53,7 @@ export function RowActions({
         </Button>
       ) : null}
       {deletable ? (
-        <Button size="sm" variant="destructive" onClick={() => setConfirming(true)}>
+        <Button size="sm" variant="danger-outline" onClick={() => setConfirming(true)}>
           Delete
         </Button>
       ) : null}

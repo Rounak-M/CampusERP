@@ -71,7 +71,7 @@ export default async function MyResultsPage() {
         />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatTile label="Terms published" value={formatNumber(terms.length)} />
             <StatTile label="Credits earned" value={formatNumber(totalCredits)} />
             <StatTile label="Latest CGPA" value={formatNumber(latestCgpa)} />
@@ -97,7 +97,7 @@ export default async function MyResultsPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                       <StatTile label="SGPA" value={formatNumber(term.sgpa)} />
                       <StatTile label="CGPA" value={formatNumber(term.cgpa)} />
                       <StatTile label="Credits earned" value={`${formatNumber(earned)} / ${formatNumber(registered)}`} />

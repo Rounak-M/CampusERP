@@ -217,7 +217,7 @@ export function AnnouncementComposer({
         <p className="text-sm text-muted-foreground">You do not have a department you may announce to.</p>
       ) : null}
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => save(false)} disabled={busy || !ready}>
           {busy ? 'Saving…' : 'Save draft'}
@@ -299,7 +299,7 @@ function AnnouncementEditForm({
     <div className="space-y-3 rounded-md border border-border p-3">
       <AnnouncementFormFields value={form} onChange={setForm} types={types} targets={targets} idPrefix={`ann-edit-${id}`} />
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => save(false)} disabled={busy || !ready}>
           Save draft
@@ -400,7 +400,7 @@ function AnnouncementActions({
   return (
     <div className="space-y-2">
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       {loadError ? <ErrorPanel message={loadError} /> : null}
 
       {!open ? (
@@ -427,7 +427,7 @@ function AnnouncementActions({
                   <Button size="sm" onClick={() => decide(true)} disabled={busy}>
                     Approve
                   </Button>
-                  <Button size="sm" variant="destructive" onClick={() => decide(false)} disabled={busy}>
+                  <Button size="sm" variant="danger-outline" onClick={() => decide(false)} disabled={busy}>
                     Reject
                   </Button>
                 </>

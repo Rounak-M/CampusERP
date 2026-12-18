@@ -7,6 +7,7 @@ import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailFields, DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeSelectOne, safeSelectWhere } from '@/features/detail/detail-data';
 import { formatDate } from '@/lib/format';
+import { label, loadLabels } from '@/features/shared/lookup-labels';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
@@ -68,6 +69,7 @@ export default async function EmployeeRecordsPage({ params }: { params: Promise<
 
   const employee = employeeRes.data;
   if (!employee) notFound();
+  const names = await loadLabels(supabase, ['campus', 'department', 'designation']);
 
   return (
     <>
@@ -89,7 +91,7 @@ export default async function EmployeeRecordsPage({ params }: { params: Promise<
 
       <DetailStack>
         {employeeRes.error && (
-          <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+          <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
             {employeeRes.error}
           </p>
         )}
@@ -119,9 +121,9 @@ export default async function EmployeeRecordsPage({ params }: { params: Promise<
           emptyDescription="An employee has no campus or department assignment yet."
           columns={[
             { key: 'id', header: 'Assignment', render: (r) => `#${r.employee_assignment_id}` },
-            { key: 'campus', header: 'Campus', render: (r) => `#${r.campus_id}` },
-            { key: 'department', header: 'Department', render: (r) => (r.department_id ? `#${r.department_id}` : '—') },
-            { key: 'designation', header: 'Designation', render: (r) => `#${r.designation_id}` },
+            { key: 'campus', header: 'Campus', render: (r) => label(names, 'campus', r.campus_id) },
+            { key: 'department', header: 'Department', render: (r) => label(names, 'department', r.department_id) },
+            { key: 'designation', header: 'Designation', render: (r) => label(names, 'designation', r.designation_id) },
             { key: 'from', header: 'From', render: (r) => formatDate(r.start_date) },
             { key: 'to', header: 'To', render: (r) => formatDate(r.end_date) },
             {

@@ -65,21 +65,21 @@ export default async function SettingsPage() {
               <>
                 <dl className="grid gap-3 text-sm sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-muted-foreground">Name</dt>
+                    <dt className="text-xs text-muted-foreground">Name</dt>
                     <dd className="font-medium">{profile.name ?? '—'}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                    <dt className="text-xs text-muted-foreground">
                       {profile.kind === 'student' ? 'Student number' : 'Employee number'}
                     </dt>
                     <dd className="font-medium">{profile.number ?? '—'}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-muted-foreground">Sign-in name</dt>
+                    <dt className="text-xs text-muted-foreground">Sign-in name</dt>
                     <dd className="font-medium">{ctx.username}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-muted-foreground">Account type</dt>
+                    <dt className="text-xs text-muted-foreground">Account type</dt>
                     <dd>
                       <Badge variant={statusVariant(profile.kind === 'student' ? 'ACTIVE' : 'ACTIVE')}>
                         {profile.kind === 'student' ? 'Student' : profile.kind === 'employee' ? 'Employee' : 'User'}

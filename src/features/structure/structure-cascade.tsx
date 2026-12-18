@@ -627,16 +627,16 @@ export function StructureCascade({
         {/* What comes next, offered straight after a save. */}
         {nextSteps.length > 0 && !adding ? (
           <div
-            className="flex flex-wrap items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2"
+            className="flex flex-wrap items-center gap-2 rounded-md border border-success-border bg-success-soft px-3 py-2"
             data-testid="cascade-next"
           >
-            <span className="text-sm font-medium text-emerald-800">Next step{nextSteps.length > 1 ? 's' : ''}:</span>
+            <span className="text-sm font-medium text-success">Next step{nextSteps.length > 1 ? 's' : ''}:</span>
             {nextSteps.map((table) => (
               <Button key={table} size="sm" variant="outline" onClick={() => void openAdd(table)}>
                 Add {recordNoun(schemas[table]?.label ?? table)}
               </Button>
             ))}
-            <span className="text-xs text-emerald-700">
+            <span className="text-xs text-success">
               or keep building from the record you just added.
             </span>
           </div>

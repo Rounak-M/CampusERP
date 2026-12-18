@@ -77,7 +77,7 @@ export default async function EmployeeHrPage({ params }: { params: Promise<{ id:
 
       <DetailStack>
         {sensitiveRes.error && (
-          <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+          <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
             {sensitiveRes.error}
           </p>
         )}

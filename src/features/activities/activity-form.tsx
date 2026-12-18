@@ -77,7 +77,7 @@ export function ActivityForm({
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      {error ? <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error}</p> : null}
+      {error ? <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error}</p> : null}
 
       <div className="grid gap-3 md:grid-cols-3">
         {!activity ? (

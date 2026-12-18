@@ -39,7 +39,7 @@ function Field({
 function ErrorText({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+    <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
       {message}
     </p>
   );
@@ -493,7 +493,7 @@ export function ApplicationEdit({
     <div className="space-y-3">
       {applicant && (
         <form onSubmit={saveApplicant} className="space-y-2" noValidate>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Applicant</p>
+          <p className="text-xs font-medium text-muted-foreground">Applicant</p>
           <div className="flex flex-wrap gap-2">
             <Input name="first_name" defaultValue={applicant.first_name} required maxLength={100} className="h-8 w-36 text-xs" aria-label="First name" />
             <Input name="middle_name" defaultValue={applicant.middle_name ?? ''} maxLength={100} className="h-8 w-36 text-xs" aria-label="Middle name" />
@@ -533,7 +533,7 @@ export function ApplicationEdit({
       )}
 
       <form onSubmit={saveApplication} className="space-y-2" noValidate>
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Application</p>
+        <p className="text-xs font-medium text-muted-foreground">Application</p>
         <div className="flex flex-wrap gap-2">
           <Select name="admission_category_id" defaultValue={row.application.admission_category_id ?? ''} className="h-8 w-40 text-xs" aria-label="Admission category">
             <option value="">Categoryâ€¦</option>

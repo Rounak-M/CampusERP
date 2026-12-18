@@ -115,7 +115,7 @@ export async function StaffProfileScreen({
         description="Add, edit and remove the staff activity records and the vocabulary behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Activities" value={formatNumber(activities.rows.length)} />
         <StatTile label="Groups" value={formatNumber(new Set(activities.rows.map((a) => a.activity_group)).size)} />
         <StatTile

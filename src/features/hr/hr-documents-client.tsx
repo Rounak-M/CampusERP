@@ -161,7 +161,7 @@ export function EmployeeDocumentRegisterForm({
       </div>
 
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy || !ready}>
         {busy ? 'Registering…' : 'Register the document'}
       </Button>
@@ -292,7 +292,7 @@ function AccessRulePanel({ documentId }: { documentId: number }) {
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" onClick={add} disabled={busy || (roleCode.trim() === '' && username.trim() === '') || (!canView && !canDownload)}>
         {busy ? 'Saving…' : 'Add the rule'}
       </Button>
@@ -334,12 +334,12 @@ function DocumentReviewControl({ doc }: { doc: EmployeeDocument }) {
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={() => review('VERIFIED')} disabled={busy}>
               Verify
             </Button>
-            <Button size="sm" variant="destructive" onClick={() => review('REJECTED')} disabled={busy || !remarks.trim()}>
+            <Button size="sm" variant="danger-outline" onClick={() => review('REJECTED')} disabled={busy || !remarks.trim()}>
               Reject
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
@@ -405,7 +405,7 @@ function DocumentDeleteControl({ doc }: { doc: EmployeeDocument }) {
   return (
     <div className="space-y-2">
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" variant="ghost" onClick={remove} disabled={busy}>
         {busy ? 'Removing…' : 'Remove'}
       </Button>

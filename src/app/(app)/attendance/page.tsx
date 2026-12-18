@@ -163,7 +163,7 @@ export default async function AttendancePage({
 
       {sessionId !== null && (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatTile label="Students on the roster" value={formatNumber(sheet.data.length)} />
             <StatTile label="Marked" value={formatNumber(sheet.data.filter((r) => r.attendance_status_id !== null).length)} />
             <StatTile label="Sessions conducted" value={formatNumber(summary.data[0]?.conducted_sessions ?? 0)} />

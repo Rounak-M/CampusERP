@@ -77,7 +77,7 @@ export default async function ResultsGradesPage({
         description="Add, edit and remove the grade scales and grade rules behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Course offerings" value={formatNumber(offerings.data.length)} />
         <StatTile label="Students on the sheet" value={formatNumber(courseSheet.data.length)} />
         <StatTile label="Graded" value={formatNumber(graded)} />

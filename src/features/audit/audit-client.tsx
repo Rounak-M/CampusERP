@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState, ErrorPanel } from '@/components/ui/empty-state';
@@ -91,15 +92,15 @@ function AuditDetailPanel({ id }: { id: number }) {
       {detail ? (
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Before</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground">Before</h4>
             <JsonBlock value={detail.before_values} />
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">After</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground">After</h4>
             <JsonBlock value={detail.after_values} />
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Details</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground">Details</h4>
             <JsonBlock value={detail.details} />
           </div>
         </div>
@@ -130,9 +131,14 @@ function AuditRowView({ row }: { row: AuditRow }) {
           {row.entity_id ? <div className="font-mono text-muted-foreground">{row.entity_id}</div> : null}
         </TableCell>
         <TableCell>
-          <Button size="sm" variant="outline" onClick={() => setOpen((v) => !v)}>
-            {open ? 'Close' : 'Inspect'}
-          </Button>
+          <div className="flex items-center justify-end gap-2">
+            <Button size="sm" variant="outline" onClick={() => setOpen((v) => !v)}>
+              {open ? 'Close' : 'Inspect'}
+            </Button>
+            <Link href={`/audit/${row.activity_audit_id}`} className="text-[13px] font-medium text-primary hover:underline">
+              Open
+            </Link>
+          </div>
         </TableCell>
       </TableRow>
       {open ? (

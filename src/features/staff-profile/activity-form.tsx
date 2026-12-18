@@ -150,7 +150,7 @@ export function ActivityForm({
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      {error ? <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error}</p> : null}
+      {error ? <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error}</p> : null}
 
       <div className="grid gap-3 md:grid-cols-3">
         {!activity ? (
@@ -285,11 +285,11 @@ export function ActivityForm({
       </div>
 
       {schemaError ? (
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{schemaError}</p>
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{schemaError}</p>
       ) : null}
 
       {typeId ? (
-        <section className="rounded-lg border border-border p-4">
+        <section className="rounded-lg border border-border p-4 bg-card">
           <h4 className="mb-3 text-sm font-semibold">
             {schemaLoading ? 'Loading the type details…' : 'Type details'}
           </h4>

@@ -1,7 +1,10 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The project folder is the root, even when a parent folder holds a lockfile of its own.
+  turbopack: { root: path.resolve(import.meta.dirname) },
   // The Supabase publishable key is public by design; the service-role key must never reach the browser.
   env: {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',

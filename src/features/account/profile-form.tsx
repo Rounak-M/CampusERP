@@ -37,7 +37,7 @@ export function ProfileForm({
     <form onSubmit={onSubmit} className="space-y-4">
       {error && <ErrorPanel message={error} />}
       {saved && !error && (
-        <p className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+        <p className="rounded-md border border-success-border bg-success-soft p-3 text-sm text-success">
           Contact details saved.
         </p>
       )}

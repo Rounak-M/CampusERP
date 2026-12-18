@@ -157,7 +157,7 @@ export function SensitiveRevealControl({
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex gap-2">
             <Button size="sm" onClick={reveal} disabled={busy || purpose.trim().length < 5}>
               {busy ? 'Revealing…' : 'Reveal'}
@@ -218,12 +218,12 @@ export function SensitiveReviewControl({
             />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={() => review('VERIFIED')} disabled={busy}>
               Verify
             </Button>
-            <Button size="sm" variant="destructive" onClick={() => review('REJECTED')} disabled={busy || !remarks.trim()}>
+            <Button size="sm" variant="danger-outline" onClick={() => review('REJECTED')} disabled={busy || !remarks.trim()}>
               Reject
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
@@ -252,7 +252,7 @@ export function SensitiveDeleteControl({ kind, id }: { kind: 'PAN' | 'AADHAAR' |
   return (
     <div className="space-y-2">
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button size="sm" variant="ghost" onClick={remove} disabled={busy}>
         {busy ? 'Removing…' : 'Remove'}
       </Button>
@@ -329,7 +329,7 @@ export function PanPanel({ employeeId, pan, can }: { employeeId: number; pan: Se
             <Input id="hr-pan-remarks" value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={1000} />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <Button onClick={save} disabled={busy || value.trim() === '' || name.trim() === ''}>
             {busy ? 'Saving…' : 'Save the PAN'}
           </Button>
@@ -416,7 +416,7 @@ export function AadhaarPanel({
             <Input id="hr-aadhaar-remarks" value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={1000} />
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <Button onClick={save} disabled={busy || value.trim() === '' || name.trim() === '' || purpose.trim().length < 5}>
             {busy ? 'Saving…' : 'Save the Aadhaar number'}
           </Button>
@@ -611,7 +611,7 @@ export function BankPanel({
             </div>
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <div className="flex gap-2">
             <Button
               onClick={save}
@@ -759,7 +759,7 @@ export function CompetencyPanel({
             </div>
           </div>
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <Button onClick={save} disabled={busy || courseId === ''}>
             {busy ? 'Saving…' : 'Save the competency'}
           </Button>

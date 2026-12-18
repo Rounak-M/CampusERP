@@ -122,7 +122,7 @@ function AssignMentorForm() {
         </div>
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy || !studentNumber.trim() || !employeeNumber.trim()}>
         {busy ? 'Assigning…' : 'Assign mentor'}
       </Button>
@@ -231,7 +231,7 @@ function SessionForm({
         <Textarea id="session-action" value={draft.actionPlan} onChange={(e) => setDraft({ ...draft, actionPlan: e.target.value })} />
       </div>
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
       <Button onClick={submit} disabled={busy}>
         {busy ? 'Saving…' : session ? 'Save session' : 'Record session'}
       </Button>
@@ -394,7 +394,7 @@ export function MentoringWorkspace({ assignments }: { assignments: MentoringAssi
                     </div>
                   </div>
                   {endAction.error ? <ErrorPanel message={endAction.error} /> : null}
-                  {endAction.notice ? <p className="mt-2 text-sm text-emerald-700">{endAction.notice}</p> : null}
+                  {endAction.notice ? <p className="mt-2 text-sm text-success">{endAction.notice}</p> : null}
                   <Button className="mt-2" variant="outline" onClick={endAssignment} disabled={endAction.busy}>
                     {endAction.busy ? 'Saving…' : 'End assignment'}
                   </Button>

@@ -23,7 +23,7 @@ export function Notice({ children, testId }: { children: ReactNode; testId?: str
   }, [text]);
 
   return (
-    <p ref={ref} className="text-sm text-emerald-700" data-testid={testId}>
+    <p ref={ref} className="text-sm text-success" data-testid={testId}>
       {children}
     </p>
   );

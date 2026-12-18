@@ -75,7 +75,7 @@ export function GenerateCoursesButton({ offeringId }: { offeringId: number }) {
       </Button>
       {message && <p className="text-sm text-muted-foreground">{message}</p>}
       {error && (
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
           {error}
         </p>
       )}

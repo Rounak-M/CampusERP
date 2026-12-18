@@ -127,7 +127,7 @@ export function CommandPalette({ groups, onClose }: { groups: NavGroup[]; onClos
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-[12vh]"
+      className="fixed inset-0 z-50 flex animate-overlay-in items-start justify-center bg-sidebar/35 p-4 pt-[12vh] backdrop-blur-[2px]"
       onMouseDown={onClose}
     >
       <div
@@ -135,9 +135,9 @@ export function CommandPalette({ groups, onClose }: { groups: NavGroup[]; onClos
         aria-modal="true"
         aria-label="Jump to a page"
         onMouseDown={(event) => event.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-lg border border-border bg-card shadow-lg"
+        className="w-full max-w-xl animate-panel-in overflow-hidden rounded-xl border border-border bg-card shadow-lg"
       >
-        <div className="flex items-center gap-2 border-b border-border px-3">
+        <div className="flex items-center gap-2.5 border-b border-border px-4">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
           <input
             ref={inputRef}
@@ -153,7 +153,7 @@ export function CommandPalette({ groups, onClose }: { groups: NavGroup[]; onClos
             aria-expanded
             aria-controls="command-palette-results"
             aria-activedescendant={results[cursor] ? `command-palette-result-${cursor}` : undefined}
-            className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            className="h-12 w-full bg-transparent text-[15px] outline-none placeholder:text-muted-foreground focus-visible:outline-none"
           />
           <kbd className="shrink-0 rounded border border-border bg-muted px-1.5 text-[11px] font-medium text-muted-foreground">
             Esc
@@ -164,7 +164,7 @@ export function CommandPalette({ groups, onClose }: { groups: NavGroup[]; onClos
           id="command-palette-results"
           role="listbox"
           aria-label="Results"
-          className="max-h-72 overflow-y-auto p-1.5"
+          className="max-h-80 overflow-y-auto p-2"
         >
           {results.length === 0 ? (
             <li className="px-3 py-6 text-center text-sm text-muted-foreground">
@@ -185,7 +185,7 @@ export function CommandPalette({ groups, onClose }: { groups: NavGroup[]; onClos
                 onClick={() => go(index)}
                 className={cn(
                   'flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm',
-                  index === cursor && 'bg-muted',
+                  index === cursor && 'bg-primary-soft text-primary',
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

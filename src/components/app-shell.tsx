@@ -1,6 +1,7 @@
 'use client';
 
 import { Bell, ChevronRight, LogOut, Menu, Search, UserRound, X } from 'lucide-react';
+import { Crest } from '@/components/crest';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -8,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CommandPalette } from '@/components/command-palette';
 import { ICONS } from '@/components/nav-icons';
 import { NAV_PARENTS, type NavGroup, type NavItem } from '@/lib/nav';
+import { displayName } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 // The icon of every address, re-exported from its own module so the shell and
@@ -45,17 +47,17 @@ function Breadcrumbs({ groups }: { groups: NavGroup[] }) {
   }
   const detail = current && pathname !== current.href;
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground">
-      <span>SIMS</span>
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+      <Link href="/dashboard" className="hidden shrink-0 hover:text-foreground sm:inline">SIMS</Link>
       {current && (
         <>
-          <ChevronRight className="h-4 w-4" aria-hidden />
+          <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-border-strong sm:block" aria-hidden />
           {detail ? (
-            <Link href={current.href} className="hover:underline">
+            <Link href={current.href} className="truncate hover:text-foreground">
               {current.label}
             </Link>
           ) : (
-            <span aria-current="page" className="text-foreground">
+            <span aria-current="page" className="truncate font-medium text-foreground">
               {current.label}
             </span>
           )}
@@ -63,8 +65,8 @@ function Breadcrumbs({ groups }: { groups: NavGroup[] }) {
       )}
       {detail && (
         <>
-          <ChevronRight className="h-4 w-4" aria-hidden />
-          <span aria-current="page" className="text-foreground">
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-border-strong" aria-hidden />
+          <span aria-current="page" className="shrink-0 font-medium text-foreground">
             Details
           </span>
         </>
@@ -92,9 +94,9 @@ function SidebarNav({
   return (
     <>
       {groups.map((group) => (
-        <div key={group.id}>
-          <div className="px-3 pt-4 pb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{group.label}</div>
-          <div className="space-y-1">
+        <div key={group.id} className="pt-4 first:pt-1">
+          <div className="truncate px-3 pb-1.5 text-[11.5px] font-medium text-sidebar-muted" title={group.label}>{group.label}</div>
+          <div className="space-y-px">
             {group.items.map((item) => {
               const Icon = ICONS[item.href] ?? UserRound;
               return (
@@ -104,12 +106,13 @@ function SidebarNav({
                   onClick={onNavigate}
                   aria-current={active(item.href) ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-muted',
-                    active(item.href) && 'bg-muted font-medium text-primary',
+                    'group relative flex items-center gap-3 rounded-md px-3 py-[7px] text-[13.5px] text-sidebar-foreground transition-colors hover:bg-sidebar-hover hover:text-white',
+                    active(item.href) && 'bg-sidebar-active font-medium text-white',
                   )}
                 >
-                  <Icon className="h-4 w-4" aria-hidden />
-                  {item.label}
+                  {active(item.href) ? <span aria-hidden className="absolute inset-y-1.5 -left-3 w-[3px] rounded-r-full bg-brass" /> : null}
+                  <Icon className={cn('h-4 w-4 shrink-0 text-sidebar-muted group-hover:text-sidebar-foreground', active(item.href) && 'text-brass group-hover:text-brass')} aria-hidden />
+                  <span className="truncate">{item.label}</span>
                 </Link>
               );
             })}
@@ -122,12 +125,12 @@ function SidebarNav({
                   onClick={onNavigate}
                   aria-current={active(item.href) ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-md py-1.5 pl-6 pr-3 text-[13px] hover:bg-muted',
-                    active(item.href) && 'bg-muted font-medium text-primary',
+                    'group relative ml-[1.15rem] flex items-center gap-2.5 rounded-md border-l border-sidebar-border py-1.5 pl-3.5 pr-3 text-[12.5px] text-sidebar-foreground/85 transition-colors hover:bg-sidebar-hover hover:text-white',
+                    active(item.href) && 'border-brass bg-sidebar-active font-medium text-white',
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                  {item.label}
+                  <Icon className={cn('h-3.5 w-3.5 shrink-0 text-sidebar-muted', active(item.href) && 'text-brass')} aria-hidden />
+                  <span className="truncate">{item.label}</span>
                 </Link>
               );
             })}
@@ -135,6 +138,19 @@ function SidebarNav({
         </div>
       ))}
     </>
+  );
+}
+
+/** The wordmark at the top of the sidebar. */
+function Brand() {
+  return (
+    <Link href="/dashboard" className="flex items-center gap-3 px-6 pb-4 pt-5">
+      <Crest className="h-9 w-9 shrink-0" />
+      <span className="leading-tight">
+        <span className="block font-serif text-[1.2rem] font-semibold tracking-tight text-white">SIMS</span>
+        <span className="block text-[11.5px] text-sidebar-muted">Campus ERP</span>
+      </span>
+    </Link>
   );
 }
 
@@ -203,58 +219,77 @@ export function AppShell({
     };
   }, [drawerOpen]);
 
+  const initials = displayName(user.name)
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('') || 'U';
+
   return (
     <div className="min-h-screen md:flex">
-      <aside className="hidden w-60 shrink-0 border-r border-border bg-card md:block" aria-label="Primary">
-        <div className="px-5 py-4 text-lg font-semibold tracking-tight">SIMS</div>
-        <nav className="px-3 pb-4">
+      <aside
+        className="sticky top-0 hidden h-screen w-[17rem] shrink-0 flex-col bg-sidebar text-sidebar-foreground md:flex"
+        aria-label="Primary"
+      >
+        <Brand />
+        <nav className="sidebar-scroll flex-1 overflow-y-auto px-3 pb-6">
           <SidebarNav groups={groups} current={current} />
         </nav>
+        <div className="border-t border-sidebar-border px-4 py-3">
+          <Link href="/settings" className="flex items-center gap-3 rounded-md p-1.5 hover:bg-sidebar-hover">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brass text-xs font-semibold text-sidebar" aria-hidden>
+              {initials}
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[13px] font-medium text-white">{user.name}</span>
+              <span className="block truncate text-xs text-sidebar-muted">{user.role}</span>
+            </span>
+          </Link>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-border bg-card px-4 py-3 md:px-6">
-          <Breadcrumbs groups={groups} />
-          <div className="flex items-center gap-2 sm:gap-3">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md md:px-8">
+          <div className="flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-foreground hover:bg-muted md:hidden"
+            >
+              <Menu className="h-[18px] w-[18px]" aria-hidden />
+            </button>
+            <Breadcrumbs groups={groups} />
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Search or jump to a page"
-              className="flex h-9 items-center gap-2 rounded-md border border-border bg-background px-2.5 text-sm text-muted-foreground hover:bg-muted sm:w-48 lg:w-56"
+              className="flex h-9 items-center gap-2 rounded-md border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-xs transition-colors hover:border-border-strong hover:text-foreground sm:w-56 lg:w-64"
             >
               <Search className="h-4 w-4 shrink-0" aria-hidden />
               <span className="hidden truncate sm:inline">Search or jump to…</span>
               <kbd
                 ref={shortcutKeyRef}
-                className="ml-auto hidden shrink-0 rounded border border-border bg-muted px-1.5 text-[11px] font-medium sm:inline"
+                className="ml-auto hidden shrink-0 rounded border border-border bg-muted px-1.5 font-sans text-[11px] font-medium sm:inline"
               >
                 Ctrl K
               </kbd>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted md:hidden"
-            >
-              <Menu className="h-4 w-4" aria-hidden />
-            </button>
-
             <Link
               href="/notifications"
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label={notificationCount > 0 ? `Notifications, ${notificationCount} new` : 'Notifications'}
             >
-              <Bell className="h-4 w-4" aria-hidden />
-              {notificationCount > 0 && <span aria-hidden className="absolute -right-1.5 -top-1.5 min-w-[1.25rem] rounded-full bg-primary px-1 text-center text-[11px] leading-5 text-primary-foreground">{notificationCount > 99 ? '99+' : notificationCount}</span>}
+              <Bell className="h-[18px] w-[18px]" aria-hidden />
+              {notificationCount > 0 && <span aria-hidden className="absolute right-0.5 top-0.5 min-w-[1.1rem] rounded-full bg-brass px-1 text-center text-[10.5px] font-semibold leading-[1.1rem] text-white ring-2 ring-background">{notificationCount > 99 ? '99+' : notificationCount}</span>}
             </Link>
-            <div className="hidden text-right text-sm leading-tight sm:block">
-              <div className="font-medium">{user.name}</div>
-              <div className="text-xs text-muted-foreground">{user.role}</div>
-            </div>
+            <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
             <form action="/auth/signout" method="post">
-              <Button type="submit" variant="outline" aria-label="Sign out">
+              <Button type="submit" variant="ghost" aria-label="Sign out" className="px-2.5 text-muted-foreground hover:text-foreground">
                 <LogOut className="h-4 w-4" aria-hidden />
                 <span className="hidden sm:inline">Sign out</span>
               </Button>
@@ -262,33 +297,37 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
       </div>
 
       {/* The same full list, behind one button, instead of a row of chips. */}
       {drawerOpen ? (
         <div className="fixed inset-0 z-40 md:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-0 animate-overlay-in bg-sidebar/50 backdrop-blur-[2px]" onClick={() => setDrawerOpen(false)} />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
-            className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-card p-4"
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] animate-drawer-in flex-col bg-sidebar text-sidebar-foreground shadow-lg"
           >
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-lg font-semibold tracking-tight">SIMS</span>
+            <div className="flex items-center justify-between pr-3">
+              <Brand />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-sidebar-foreground hover:bg-sidebar-hover"
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </div>
-            <nav aria-label="Primary mobile">
+            <nav aria-label="Primary mobile" className="sidebar-scroll flex-1 overflow-y-auto px-3 pb-6">
               <SidebarNav groups={groups} current={current} onNavigate={() => setDrawerOpen(false)} />
             </nav>
+            <div className="border-t border-sidebar-border px-5 py-3 text-xs">
+              <div className="truncate font-medium text-white">{user.name}</div>
+              <div className="truncate text-sidebar-muted">{user.role}</div>
+            </div>
           </div>
         </div>
       ) : null}

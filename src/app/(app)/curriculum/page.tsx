@@ -150,7 +150,7 @@ export default async function CurriculumPage({ searchParams }: { searchParams: S
         description="Add, edit and remove the curriculum schemes and the subjects they place in each semester. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Schemes" value={formatNumber(schemes.data.length)} hint={`${activeSchemes} active`} />
         <StatTile label="Curriculum courses" value={formatNumber(courses.data.length)} />
         <StatTile label="Declared credits" value={formatNumber(totalCredits)} hint="sum of scheme credits" />

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -113,17 +114,17 @@ export function AssessmentPanel({
         </div>
       ) : null}
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Assessment</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Type</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Due</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Net</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Paid</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Balance</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Assessment</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Type</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Due</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Net</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Paid</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Balance</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -175,17 +176,17 @@ function AssessmentItems({ assessments, items }: { assessments: AssessmentRow[];
   if (assessments.length === 0) return null;
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div className="overflow-x-auto rounded-lg border border-border bg-card">
       <table className="w-full text-sm">
-        <thead className="border-b bg-muted/40">
+        <thead className="border-b bg-muted/70">
           <tr>
-            <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Item</th>
-            <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Assessment</th>
-            <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Original</th>
-            <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Concession</th>
-            <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Scholarship</th>
-            <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Balance</th>
-            <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
+            <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Item</th>
+            <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Assessment</th>
+            <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Original</th>
+            <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Concession</th>
+            <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Scholarship</th>
+            <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Balance</th>
+            <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -325,7 +326,7 @@ function AssessmentForm({
           </Button>
         </div>
         {drafts.map((draft, index) => (
-          <div key={index} className="grid gap-3 rounded-lg border border-border p-3 md:grid-cols-4">
+          <div key={index} className="grid gap-3 rounded-lg border border-border p-3 md:grid-cols-4 bg-card">
             <Field label="Fee type" htmlFor={`draft_fee_type_${index}`}>
               <Select
                 id={`draft_fee_type_${index}`}
@@ -592,17 +593,17 @@ export function PaymentPanel({
         <AllocatePaymentForm payments={payments} items={items} />
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Transaction</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Date</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Mode</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Amount</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Payment</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Receipt</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Transaction</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Date</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Mode</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Amount</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Payment</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Receipt</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -650,7 +651,13 @@ function PaymentRowView({ payment }: { payment: PaymentRow }) {
         <td className="px-3 py-2">
           {payment.receipt_number ? (
             <div>
-              <div className="font-medium">{payment.receipt_number}</div>
+              {payment.fee_receipt_id ? (
+                <Link href={`/finance/receipt/${payment.fee_receipt_id}`} className="font-medium text-primary underline-offset-4 hover:underline">
+                  {payment.receipt_number}
+                </Link>
+              ) : (
+                <div className="font-medium">{payment.receipt_number}</div>
+              )}
               {payment.receipt_status ? (
                 <Badge variant={statusVariant(payment.receipt_status)}>{payment.receipt_status}</Badge>
               ) : null}
@@ -757,7 +764,7 @@ function PaymentRowView({ payment }: { payment: PaymentRow }) {
                 </ul>
               </div>
               <div className="text-right">
-                <div className="text-xs uppercase tracking-wide text-muted-foreground">Amount</div>
+                <div className="text-xs text-muted-foreground">Amount</div>
                 <div className="text-lg font-semibold tabular-nums">
                   <Money value={receipt.receipt_amount} />
                 </div>

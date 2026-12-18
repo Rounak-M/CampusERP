@@ -9,36 +9,36 @@ reads through RPCs that the policies guard - there is no client-side trust.
 
 ## Run it
 
+You need **Node.js 20+** and **Docker Desktop** (running). Then:
+
 ```bash
-cd F:\sims\College-ERP
-
-# development (hot reload) - http://localhost:3000
-npm run dev
-
-# production
-npm run build
-npm run start
+npm install
+npm run demo
 ```
 
-The site runs **on your machine**; there is no hosted copy. If port 3000
-refuses the connection, the server is not running.
+`npm run demo` starts a local Supabase database in Docker, builds it from
+`supabase/migrations`, loads the demo data and the test accounts the first time
+(`supabase/demo/demo-data.sql`), writes `.env.local`, and starts the site on
+**http://localhost:3000**. The first run downloads the database images, which
+takes a few minutes; later runs start in seconds.
 
-`.env.local` holds the Supabase URL, the publishable key and the database
-password. It is gitignored. `.env.example` lists the variables; a fresh
-checkout needs `NEXT_PUBLIC_SUPABASE_URL` and
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to serve the app.
+| Command | What it does |
+|---|---|
+| `npm run demo` | start the database and the site |
+| `npm run demo:reset` | rebuild the database and reload the demo data |
+| `npm run demo:stop` | stop the database |
 
-Sign in with one of the three test personas:
+Sign in with one of the three test accounts (password `SimsTest@2026`):
 
-| Email | Password | Role | Scope | Reads |
-|---|---|---|---|---|
-| `sims.test.admin@gmail.com` | `SimsTest@2026` | `SUPER_ADMIN` | GLOBAL | 22 modules, 349 permissions |
-| `sims.test.employee@gmail.com` | `SimsTest@2026` | `FACULTY` | DEPARTMENT | 14 modules - linked to employee `DEMO-E001` |
-| `sims.test.student@gmail.com` | `SimsTest@2026` | `STUDENT` | SELF | 10 modules - linked to student `DEMO-S001` |
+| Email | Role | Sees |
+|---|---|---|
+| `sims.test.admin@gmail.com` | `SUPER_ADMIN` | every module |
+| `sims.test.employee@gmail.com` | `FACULTY` | teaching, staff profile, own HR records (employee `DEMO-E001`) |
+| `sims.test.student@gmail.com` | `STUDENT` | own attendance, results, documents, fees (student `DEMO-S001`) |
 
-The employee and the student are created by
-`tools/create_test_personas.py --apply`. The tool is a dry run unless
-`--apply` is passed, and it needs `SUPABASE_DB_PASSWORD` in the environment.
+To run against a hosted Supabase project instead, put its
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in
+`.env.local` and use `npm run dev`.
 
 ## Verify it
 

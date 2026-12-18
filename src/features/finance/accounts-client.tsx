@@ -59,7 +59,7 @@ export function StudentAccountDesk({ accounts }: { accounts: AccountRow[] }) {
         <div className="mt-3 space-y-2">
           <FormError message={error} />
           {opened !== null ? (
-            <p className="text-sm text-emerald-700">
+            <p className="text-sm text-success">
               Account #{opened} is ready.{' '}
               <Link className="font-medium underline underline-offset-4" href={`/finance?tab=assessments&account=${opened}`}>
                 Open its assessments
@@ -71,17 +71,17 @@ export function StudentAccountDesk({ accounts }: { accounts: AccountRow[] }) {
 
       <ReadError message={null} />
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Student</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Account</th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Payable</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Paid</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Balance</th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">Actions</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Student</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Account</th>
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">Status</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Payable</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Paid</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Balance</th>
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -112,12 +112,20 @@ export function StudentAccountDesk({ accounts }: { accounts: AccountRow[] }) {
                     <Money value={a.total_balance} />
                   </td>
                   <td className="px-3 py-2 text-right">
-                    <Link
-                      href={`/finance?tab=assessments&account=${a.student_account_id}`}
-                      className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-                    >
-                      Open
-                    </Link>
+                    <div className="flex justify-end gap-3">
+                      <Link
+                        href={`/finance?tab=assessments&account=${a.student_account_id}`}
+                        className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        Open
+                      </Link>
+                      <Link
+                        href={`/finance/account/${a.student_account_id}`}
+                        className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        Account
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -197,7 +205,7 @@ export function AccountSummary({ account }: { account: AccountInfo }) {
 function Summary({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="mt-1 text-sm font-semibold tabular-nums">{value}</dd>
     </div>
   );

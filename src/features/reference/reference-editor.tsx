@@ -236,7 +236,7 @@ export function ReferenceEditor({ tables }: { tables: RefTable[] }) {
 
           {Object.entries(grouped).map(([module, list]) => (
             <div key={module} className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{module}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{module}</p>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {list.map((t) => {
                   const selected = t.tbl === table;

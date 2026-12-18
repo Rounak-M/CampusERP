@@ -66,7 +66,7 @@ export function RecordForm({
       ref={containerRef}
       tabIndex={-1}
       data-testid={testId}
-      className="rounded-lg border border-border p-4 outline-none"
+      className="rounded-lg border border-border p-4 outline-none bg-card"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">{title}</h3>

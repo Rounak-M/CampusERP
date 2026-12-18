@@ -3,7 +3,9 @@
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { AuthFrame, AuthMark } from '@/components/auth-frame';
 import { Button } from '@/components/ui/button';
+import { ErrorPanel } from '@/components/ui/empty-state';
 import { Input, Label } from '@/components/ui/input';
 import { createClient } from '@/lib/supabase/client';
 import { loginSchema } from '@/lib/validation';
@@ -37,64 +39,77 @@ function LoginCard({ next }: { next: string }) {
     const supabase = createClient();
     const { error: signInError } = await supabase.auth.signInWithPassword(parsed.data);
     if (signInError) {
+      // The login audit records the failed attempt; the database throttles it.
+      // A failure to record must never hide the sign-in error itself.
+      const reason = /not confirmed/i.test(signInError.message) ? 'EMAIL_NOT_CONFIRMED' : 'INVALID_CREDENTIALS';
+      await supabase.rpc('auth_failure_record', { p_username: parsed.data.email, p_reason: reason }).then(
+        () => undefined,
+        () => undefined,
+      );
       setError(signInError.message);
       setBusy(false);
       return;
     }
+    // Record the successful sign-in, which "Recent sign-ins" and the login
+    // audit read. Best effort: the user is signed in either way.
+    await supabase.rpc('auth_login_record').then(
+      () => undefined,
+      () => undefined,
+    );
     router.replace(next);
     router.refresh();
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
-      <div className="w-full max-w-sm rounded-lg border border-border bg-card p-6 shadow-sm">
-        <h1 className="text-lg font-semibold tracking-tight">SIMS</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Sign in to continue.</p>
+    <AuthFrame>
+      <AuthMark />
+      <h1 className="font-serif text-3xl font-semibold tracking-tight">SIMS</h1>
+      <p className="mt-2 text-[15px] text-muted-foreground">Sign in with your college email to continue.</p>
 
-        <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
+      <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate>
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@college.edu"
+            className="h-10"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-baseline justify-between">
             <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <Link
+              href="/forgot-password"
+              className="text-[13px] font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Forgot password?
+            </Link>
           </div>
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            className="h-10"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-          {error && (
-            <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
-              {error}
-            </p>
-          )}
+        {error && <ErrorPanel message={error} />}
 
-          <Button type="submit" className="w-full" disabled={busy}>
-            {busy ? 'Signing in…' : 'Sign in'}
-          </Button>
-        </form>
-
-        <p className="mt-4 text-sm">
-          <Link href="/forgot-password" className="text-primary underline-offset-4 hover:underline">
-            Forgot your password?
-          </Link>
-        </p>
-      </div>
-    </div>
+        <Button type="submit" size="lg" className="w-full" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign in'}
+        </Button>
+      </form>
+    </AuthFrame>
   );
 }
 

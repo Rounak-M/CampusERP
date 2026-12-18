@@ -148,7 +148,7 @@ export function ActivityPanel({
             </Button>
           ) : null}
           {detail.can_delete ? (
-            <Button size="sm" variant="destructive" onClick={() => setShowDelete((v) => !v)}>
+            <Button size="sm" variant="danger-outline" onClick={() => setShowDelete((v) => !v)}>
               Delete
             </Button>
           ) : null}
@@ -156,17 +156,17 @@ export function ActivityPanel({
       </div>
 
       {error || actionError ? (
-        <p className="mt-3 rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error ?? actionError}</p>
+        <p className="mt-3 rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error ?? actionError}</p>
       ) : null}
 
       {detail.rejection_reason ? (
-        <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-2 text-sm text-amber-900">
+        <p className="mt-3 rounded-md border border-warning-border bg-warning-soft p-2 text-sm text-warning">
           Rejected: {detail.rejection_reason}
         </p>
       ) : null}
 
       {showDelete && detail.can_delete ? (
-        <div className="mt-3 rounded-lg border border-border p-3">
+        <div className="mt-3 rounded-lg border border-border p-3 bg-card">
           <h4 className="mb-2 text-sm font-semibold">Delete this activity</h4>
           <div className="flex flex-wrap items-end gap-2">
             <div className="min-w-[16rem] flex-1">
@@ -201,7 +201,7 @@ export function ActivityPanel({
       ) : null}
 
       {reviewStep ? (
-        <div className="mt-3 rounded-lg border border-border p-3">
+        <div className="mt-3 rounded-lg border border-border p-3 bg-card">
           <h4 className="mb-2 text-sm font-semibold">{reviewStep === 'VERIFY' ? 'Verification' : 'Approval'}</h4>
           <div className="flex flex-wrap items-end gap-2">
             <div className="min-w-[12rem]">
@@ -254,13 +254,13 @@ export function ActivityPanel({
           </dl>
           {detail.description ? (
             <div className="mt-3">
-              <h5 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Description</h5>
+              <h5 className="text-xs font-medium text-muted-foreground">Description</h5>
               <p className="mt-1 whitespace-pre-line text-sm">{detail.description}</p>
             </div>
           ) : null}
           {detail.outcomes ? (
             <div className="mt-3">
-              <h5 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Outcomes</h5>
+              <h5 className="text-xs font-medium text-muted-foreground">Outcomes</h5>
               <p className="mt-1 whitespace-pre-line text-sm">{detail.outcomes}</p>
             </div>
           ) : null}
@@ -348,7 +348,7 @@ function Contributors({
   }
 
   return (
-    <section className="mt-4 rounded-lg border border-border p-4">
+    <section className="mt-4 rounded-lg border border-border p-4 bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold">Contributors ({detail.contributors.length})</h4>
         {detail.can_edit ? (
@@ -358,9 +358,9 @@ function Contributors({
         ) : null}
       </div>
 
-      {error ? <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error}</p> : null}
+      {error ? <p className="mt-2 rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error}</p> : null}
       {formError ? (
-        <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-sm text-amber-900">{formError}</p>
+        <p className="mt-2 rounded-md border border-warning-border bg-warning-soft p-2 text-sm text-warning">{formError}</p>
       ) : null}
 
       {adding ? (
@@ -593,7 +593,7 @@ function Evidence({
   }
 
   return (
-    <section className="mt-4 rounded-lg border border-border p-4">
+    <section className="mt-4 rounded-lg border border-border p-4 bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold">Evidence ({detail.evidence.length})</h4>
         {detail.can_edit ? (
@@ -608,9 +608,9 @@ function Evidence({
         ) : null}
       </div>
 
-      {error ? <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error}</p> : null}
+      {error ? <p className="mt-2 rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error}</p> : null}
       {downloadError ? (
-        <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{downloadError}</p>
+        <p className="mt-2 rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{downloadError}</p>
       ) : null}
 
       {adding ? (
@@ -882,10 +882,10 @@ function Indexing({
   }
 
   return (
-    <section className="mt-4 rounded-lg border border-border p-4">
+    <section className="mt-4 rounded-lg border border-border p-4 bg-card">
       <h4 className="text-sm font-semibold">Indexing</h4>
       {error || listError ? (
-        <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{error ?? listError}</p>
+        <p className="mt-2 rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{error ?? listError}</p>
       ) : null}
 
       {list && list.can_edit ? (
@@ -994,7 +994,7 @@ function Indexing({
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="mt-0.5">{value}</dd>
     </div>
   );

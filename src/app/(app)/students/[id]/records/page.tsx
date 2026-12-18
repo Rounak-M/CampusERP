@@ -7,6 +7,7 @@ import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailFields, DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeSelectOne, safeSelectWhere } from '@/features/detail/detail-data';
 import { formatDate, formatNumber } from '@/lib/format';
+import { label, loadLabels } from '@/features/shared/lookup-labels';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
@@ -108,6 +109,7 @@ export default async function StudentRecordsPage({ params }: { params: Promise<{
 
   const student = studentRes.data;
   if (!student) notFound();
+  const names = await loadLabels(supabase, ['programme', 'curriculum_scheme', 'academic_year', 'programme_term_offering', 'course_offering']);
 
   const enrolments = enrolmentRes.rows;
   const enrolmentIds = new Set(enrolments.map((e) => e.enrolment_id));
@@ -197,7 +199,7 @@ export default async function StudentRecordsPage({ params }: { params: Promise<{
 
       <DetailStack>
         {errors.length > 0 && (
-          <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+          <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
             Some sections could not be read: {errors.join('; ')}
           </p>
         )}
@@ -226,9 +228,9 @@ export default async function StudentRecordsPage({ params }: { params: Promise<{
           emptyTitle="No enrolments"
           columns={[
             { key: 'id', header: 'Enrolment', render: (r) => `#${r.enrolment_id}` },
-            { key: 'programme', header: 'Programme', render: (r) => `#${r.programme_id}` },
-            { key: 'scheme', header: 'Scheme', render: (r) => `#${r.curriculum_scheme_id}` },
-            { key: 'year', header: 'Admission year', render: (r) => `#${r.admission_academic_year_id}` },
+            { key: 'programme', header: 'Programme', render: (r) => label(names, 'programme', r.programme_id) },
+            { key: 'scheme', header: 'Scheme', render: (r) => label(names, 'curriculum_scheme', r.curriculum_scheme_id) },
+            { key: 'year', header: 'Admission year', render: (r) => label(names, 'academic_year', r.admission_academic_year_id) },
             { key: 'date', header: 'Admitted', render: (r) => formatDate(r.admission_date) },
             {
               key: 'status',
@@ -246,7 +248,7 @@ export default async function StudentRecordsPage({ params }: { params: Promise<{
           columns={[
             { key: 'id', header: 'Registration', render: (r) => `#${r.term_registration_id}` },
             { key: 'roll', header: 'Roll number', render: (r) => r.roll_number ?? '—' },
-            { key: 'offering', header: 'Term offering', render: (r) => `#${r.programme_term_offering_id}` },
+            { key: 'offering', header: 'Term offering', render: (r) => label(names, 'programme_term_offering', r.programme_term_offering_id) },
             { key: 'date', header: 'Registered', render: (r) => formatDate(r.registration_date) },
             {
               key: 'status',
@@ -263,7 +265,7 @@ export default async function StudentRecordsPage({ params }: { params: Promise<{
           emptyTitle="No course registrations"
           columns={[
             { key: 'id', header: 'Registration', render: (r) => `#${r.course_registration_id}` },
-            { key: 'offering', header: 'Course offering', render: (r) => `#${r.course_offering_id}` },
+            { key: 'offering', header: 'Course offering', render: (r) => label(names, 'course_offering', r.course_offering_id) },
             { key: 'type', header: 'Type', render: (r) => r.registration_type },
             {
               key: 'status',

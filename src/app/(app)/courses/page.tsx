@@ -127,7 +127,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
         description="Add, edit and remove the courses and the categories they belong to. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Courses" value={formatNumber(courses.data.length)} hint={`${activeCourses} active`} />
         <StatTile label="Categories" value={formatNumber(categories.data.length)} />
         <StatTile label="Credits on offer" value={formatNumber(totalCredits)} hint="sum of course credits" />

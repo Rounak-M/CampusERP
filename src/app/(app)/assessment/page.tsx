@@ -102,7 +102,7 @@ export default async function AssessmentPage({
 
       {offeringId !== null && (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatTile label="Assessment events" value={formatNumber(events.data.length)} />
             <StatTile label="Students registered" value={formatNumber(sheet.data.length)} />
             <StatTile label="Marks entered" value={formatNumber(markedCount)} />

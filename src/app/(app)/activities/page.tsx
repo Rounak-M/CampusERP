@@ -103,7 +103,7 @@ export default async function ActivitiesPage({
         description="Add, edit and remove the student records behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Activities" value={formatNumber(activities.rows.length)} />
         <StatTile label="Types" value={formatNumber(types.rows.filter((t) => t.is_active !== false).length)} />
         <StatTile

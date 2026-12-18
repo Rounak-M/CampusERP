@@ -42,7 +42,7 @@ function MfaPolicyRow({ policy }: { policy: MfaPolicy }) {
       <TableCell>
         <div className="space-y-2">
           {error ? <ErrorPanel message={error} /> : null}
-          {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+          {notice ? <p className="text-sm text-success">{notice}</p> : null}
           <Button size="sm" variant="outline" onClick={() => toggle(!policy.required)} disabled={busy}>
             {busy ? 'Saving…' : policy.required ? 'Make optional' : 'Make required'}
           </Button>

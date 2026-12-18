@@ -103,7 +103,7 @@ function RevealControl({
         </Button>
         {value && <code className="rounded bg-muted px-2 py-1 text-xs">{value}</code>}
       </div>
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }

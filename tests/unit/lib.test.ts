@@ -108,6 +108,13 @@ describe('navigation visibility', () => {
     expect(groupOf(c, '/grievances'), 'grievances reach students via identity').toBe('support');
     expect(groupOf(c, '/certificates'), 'documents reach students via identity').toBe('documents');
   });
+  it('keeps the staff index catalogue from readers who hold the module below GLOBAL scope', () => {
+    const role = (scope_type: string) => ({ role_code: 'R', role_name: 'R', scope_type, institution_id: null, campus_id: null, department_id: null, programme_id: null });
+    const department = { ...ctx(['STAFF_PROFILE']), roles: [role('DEPARTMENT')] };
+    const global = { ...ctx(['STAFF_PROFILE']), roles: [role('GLOBAL')] };
+    expect(hrefs(department)).not.toContain('/schema/38');
+    expect(hrefs(global)).toContain('/schema/38');
+  });
   it('shows employees their own HR records in the HR group', () => {
     const c = { ...ctx([]), employee_id: 7 };
     expectVisible(c, 'employee, no modules', ['/dashboard', '/announcements', '/my-hr', '/settings']); // employees reach their own HR records
@@ -119,6 +126,8 @@ describe('navigation visibility', () => {
       ...ctx(['STUDENT', 'ADMISSION', 'REGISTRATION', 'ATTENDANCE', 'TIMETABLE', 'ASSESSMENT', 'RESULT', 'GRIEVANCE', 'MENTORING', 'FEEDBACK', 'FEES', 'EMPLOYEE', 'INSTITUTION', 'ACADEMIC_CALENDAR', 'CURRICULUM', 'IAM', 'AUDIT', 'STAFF_PROFILE', 'DOCUMENT', 'REPORTING']),
       student_id: 5,
       employee_id: 7,
+      // /schema/38 reads through a GLOBAL-scope check, so "everything" needs a global role.
+      roles: [{ role_code: 'SUPER_ADMIN', role_name: 'Super Administrator', scope_type: 'GLOBAL', institution_id: null, campus_id: null, department_id: null, programme_id: null }],
     };
     expect(hrefs(c)).toEqual(NAV_ITEMS.map((i) => i.href));
     expect(groupIds(c)).toEqual(NAV_GROUPS.map((g) => g.id));

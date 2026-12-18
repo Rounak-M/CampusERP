@@ -1,5 +1,6 @@
 'use client';
 
+import { statusLabel } from '@/components/ui/badge';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -128,7 +129,7 @@ const REPORT_COLUMNS: { key: string; label: string }[] = [
 function cellValue(value: unknown): string {
   if (value === null || value === undefined) return '—';
   if (typeof value === 'number') return formatNumber(value);
-  return String(value);
+  return statusLabel(String(value));
 }
 
 /**

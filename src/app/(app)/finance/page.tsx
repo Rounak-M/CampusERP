@@ -104,7 +104,7 @@ export default async function FinancePage({
         description="Fee structures, student accounts, assessments, payments and the operations that run on them. Every move is recorded by the database."
       />
 
-      <nav aria-label="Finance sections" className="mb-4 flex flex-wrap gap-1 border-b border-border">
+      <nav aria-label="Finance sections" className="-mx-4 mb-5 flex gap-1 overflow-x-auto border-b border-border px-4 md:mx-0 md:px-0">
         {TABS.map((t) => {
           const active = t.key === tab;
           return (
@@ -114,8 +114,8 @@ export default async function FinancePage({
               aria-current={active ? 'page' : undefined}
               className={
                 active
-                  ? 'border-b-2 border-primary px-3 py-2 text-sm font-medium text-foreground'
-                  : 'border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground'
+                  ? '-mb-px shrink-0 whitespace-nowrap border-b-2 border-primary px-3 py-2.5 text-sm font-medium text-primary'
+                  : '-mb-px shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground hover:border-border-strong hover:text-foreground'
               }
             >
               {t.label}
@@ -217,7 +217,7 @@ async function StructuresTab({
     <div className="space-y-4">
       <FilterBar tab="structures" q={q} status={status} statuses={STRUCTURE_STATUSES} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Structures" value={formatNumber(rows.length)} />
         <StatTile
           label="Approved"
@@ -272,7 +272,7 @@ async function AccountsTab({ supabase, q, status }: { supabase: SupabaseClient; 
     <div className="space-y-4">
       <FilterBar tab="accounts" q={q} status={status} statuses={ACCOUNT_STATUSES} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Accounts" value={formatNumber(rows.length)} />
         <StatTile label="Payable" value={formatMoney(rows.reduce((s, r) => s + Number(r.total_payable ?? 0), 0))} />
         <StatTile

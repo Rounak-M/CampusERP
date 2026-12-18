@@ -54,7 +54,7 @@ export default async function FinanceReceiptPage({ params }: { params: Promise<{
     return (
       <>
         <PageHeader title="Receipt" description={`Receipt #${receiptId}`} />
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
           {error ?? 'This receipt does not exist or is not visible to you.'}
         </p>
         <div className="mt-4">
@@ -80,7 +80,7 @@ export default async function FinanceReceiptPage({ params }: { params: Promise<{
 
       <DetailStack>
         {error && (
-          <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+          <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
             {error}
           </p>
         )}

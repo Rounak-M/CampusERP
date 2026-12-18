@@ -97,7 +97,7 @@ export default async function StructurePage() {
         description="Add, edit and remove the universities, campuses, departments, programmes, specialisations, land parcels, buildings, floors, rooms, their facilities and documents behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Institutions" value={formatNumber(institutions.data.length)} />
         <StatTile label="Campuses" value={formatNumber(campuses.data.length)} />
         <StatTile label="Departments" value={formatNumber(departments.data.length)} />

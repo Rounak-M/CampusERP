@@ -95,7 +95,7 @@ export function GenerateSessionsButton({ sectionId, label }: { sectionId: number
       </div>
       {message && <p className="text-xs text-muted-foreground">{message}</p>}
       {error && (
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
           {error}
         </p>
       )}
@@ -131,7 +131,7 @@ export function SectionAssignments({ sectionId }: { sectionId: number }) {
   if (loading) return <p className="text-sm text-muted-foreground">Loading assignmentsâ€¦</p>;
   if (error) {
     return (
-      <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
+      <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger" role="alert">
         {error}
       </p>
     );

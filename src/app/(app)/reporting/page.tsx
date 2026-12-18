@@ -122,7 +122,7 @@ export default async function ReportingPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Views</h2>
+        <h2 className="mb-2 text-sm font-semibold text-muted-foreground">Views</h2>
         <div className="space-y-4">
           {views.map((view) => (
             <ViewCard key={view.name} view={view} />

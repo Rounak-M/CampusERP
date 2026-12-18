@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -174,7 +175,7 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Se
         description="Add, edit and remove the employee records, their assignments and the HR details behind this screen. Every change is written through the database and audited."
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatTile label="Employees" value={formatNumber(employeesResult.data.length)} hint={`${activeEmployees} active`} />
         <StatTile label="On leave" value={formatNumber(onLeave)} />
         <StatTile label="Assignments" value={formatNumber(assignmentsResult.data.length)} />
@@ -214,6 +215,7 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Se
                     <TableHead>Type</TableHead>
                     <TableHead>Current posting</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Open</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -223,7 +225,9 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Se
                       <TableRow key={e.employee_id}>
                         <TableCell className="font-medium">{e.employee_number}</TableCell>
                         <TableCell>
-                          <div>{e.display_name}</div>
+                          <Link href={`/employees/${e.employee_id}/records`} className="font-medium text-primary underline-offset-4 hover:underline">
+                            {e.display_name}
+                          </Link>
                           <div className="text-xs text-muted-foreground">{labelFor(sourceOptions, e.employment_source_id)}</div>
                         </TableCell>
                         <TableCell>{labelFor(genderOptions, e.gender_id)}</TableCell>
@@ -250,6 +254,12 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Se
                         </TableCell>
                         <TableCell>
                           <Badge variant={statusVariant(e.employment_status)}>{e.employment_status}</Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <div className="flex justify-end gap-3 text-[13px] font-medium">
+                            <Link href={`/employees/${e.employee_id}/records`} className="text-primary hover:underline">Records</Link>
+                            <Link href={`/employees/${e.employee_id}/hr`} className="text-primary hover:underline">HR file</Link>
+                          </div>
                         </TableCell>
                       </TableRow>
                     );

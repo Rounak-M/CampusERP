@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "demo:reset": "node scripts/demo.mjs reset",
+    "demo:stop": "node scripts/demo.mjs stop",
     "verify": "node tools/verify.mjs",
     "migrate:build": "python tools/translate.py && python tools/build_migrations.py",
     "test:db": "vitest run tests/db",
@@ -43,11 +46,14 @@
     "pg": "^8.23.1",
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
+    "supabase": "^2.122.1",
     "tailwindcss": "^4.3.4",
     "typescript": "5.9",
     "vitest": "^5.1.0"
   },
   "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@hookform/resolvers": "^7.0.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",

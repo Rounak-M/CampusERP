@@ -98,7 +98,16 @@ async function IndexCatalogueScreen({ supabase, scope }: { supabase: SupabaseCli
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {indexes.error ? <ErrorPanel message={indexes.error} /> : <IndexCatalogue rows={indexes.rows} scope={scope} />}
+        {indexes.error && indexes.error.startsWith('Not authorised') ? (
+          <EmptyState
+            title="Institution-wide access needed"
+            description="The index catalogue is shown only to roles that hold this module across the whole institution. Your role holds it for a department or for yourself."
+          />
+        ) : indexes.error ? (
+          <ErrorPanel message={indexes.error} />
+        ) : (
+          <IndexCatalogue rows={indexes.rows} scope={scope} />
+        )}
       </CardContent>
     </Card>
   );
@@ -139,7 +148,7 @@ function FileStorageDefinition({ columns, count }: { columns: FileObjectColumn[]
       <p className="text-sm text-muted-foreground">
         {count === null ? 'The row count is not available.' : `${formatNumber(count)} rows visible to you.`}
       </p>
-      <dl className="divide-y divide-border rounded-lg border border-border">
+      <dl className="divide-y divide-border rounded-lg border border-border bg-card">
         {columns.map((column) => (
           <div
             key={column.name}

@@ -138,7 +138,7 @@ export function FileUploadField({
         {busy ? (
           'Uploading…'
         ) : error ? (
-          <span className="text-red-700">{error}</span>
+          <span className="text-danger">{error}</span>
         ) : picked ? (
           <>
             Uploaded as <span className="font-mono">{picked}</span>. Finish the form to register it.

@@ -20,7 +20,7 @@ export function DetailFields({ title, fields }: { title?: string; fields: Field[
     <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
       {fields.map((f) => (
         <div key={f.label} className="min-w-0">
-          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{f.label}</dt>
+          <dt className="text-xs font-medium text-muted-foreground">{f.label}</dt>
           <dd className="mt-0.5 break-words text-sm">{f.value ?? '—'}</dd>
         </div>
       ))}

@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { AuthFrame, AuthMark } from '@/components/auth-frame';
 import { Button } from '@/components/ui/button';
+import { ErrorPanel } from '@/components/ui/empty-state';
 import { Input, Label } from '@/components/ui/input';
 import { createClient } from '@/lib/supabase/client';
 import { newPasswordSchema } from '@/lib/validation';
@@ -41,7 +43,9 @@ export default function ResetPasswordPage() {
 
     setBusy(true);
     const supabase = createClient();
-    const { error: updateError } = await supabase.auth.updateUser({ password: parsed.data.password });
+    const { error: updateError } = await supabase.auth.updateUser({
+      password: parsed.data.password,
+    });
     setBusy(false);
     if (updateError) {
       setError(updateError.message);
@@ -52,58 +56,55 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
-      <div className="w-full max-w-sm rounded-lg border border-border bg-card p-6 shadow-sm">
-        <h1 className="text-lg font-semibold tracking-tight">Choose a new password</h1>
+    <AuthFrame>
+      <AuthMark />
+      <h1 className="font-serif text-3xl font-semibold tracking-tight">Choose a new password</h1>
 
-        {!ready ? (
-          <p className="mt-4 text-sm text-muted-foreground">Checking your reset link…</p>
-        ) : (
-          <form onSubmit={onSubmit} className="mt-4 space-y-4" noValidate>
-            <div className="space-y-1.5">
-              <Label htmlFor="password">New password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <p className="text-xs text-muted-foreground">At least 10 characters, with an upper-case letter, a lower-case letter and a digit.</p>
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="confirm">Repeat the new password</Label>
-              <Input
-                id="confirm"
-                name="confirm"
-                type="password"
-                autoComplete="new-password"
-                required
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-              />
-            </div>
+      {!ready ? (
+        <p className="mt-4 text-sm text-muted-foreground">Checking your reset link…</p>
+      ) : (
+        <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
+          <div className="space-y-1.5">
+            <Label htmlFor="password">New password</Label>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">
+              At least 10 characters, with an upper-case letter, a lower-case letter and a digit.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="confirm">Repeat the new password</Label>
+            <Input
+              id="confirm"
+              name="confirm"
+              type="password"
+              autoComplete="new-password"
+              required
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+            />
+          </div>
 
-            {error && (
-              <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800" role="alert">
-                {error}
-              </p>
-            )}
+          {error && <ErrorPanel message={error} />}
 
-            <Button type="submit" className="w-full" disabled={busy}>
-              {busy ? 'Saving…' : 'Save new password'}
-            </Button>
-          </form>
-        )}
+          <Button type="submit" className="w-full" disabled={busy}>
+            {busy ? 'Saving…' : 'Save new password'}
+          </Button>
+        </form>
+      )}
 
-        <p className="mt-4 text-sm">
-          <Link href="/login" className="text-primary underline-offset-4 hover:underline">
-            Back to sign in
-          </Link>
-        </p>
-      </div>
-    </div>
+      <p className="mt-8 text-sm">
+        <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
+          Back to sign in
+        </Link>
+      </p>
+    </AuthFrame>
   );
 }

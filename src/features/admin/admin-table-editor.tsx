@@ -93,7 +93,13 @@ function lookupLabel(column: FormColumn, raw: unknown, lookups: LookupMap): stri
  * the referenced row's name rather than the number.
  */
 function headerLabel(column: FormColumn): string {
-  return column.name.replace(/_/g, ' ').replace(column.ref_table ? / id$/ : /$/, '');
+  return sentenceCase(column.name.replace(/_/g, ' ').replace(column.ref_table ? / id$/ : /$/, ''));
+}
+
+/** `admission date` -> "Admission date", `enrolment id` -> "Enrolment ID". */
+function sentenceCase(text: string): string {
+  const words = text.replace(/_/g, ' ').replace(/\bid\b/g, 'ID');
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 function renderCell(column: FormColumn, raw: unknown, lookups: LookupMap) {  if (raw === null || raw === undefined || raw === '') return '—';
@@ -586,7 +592,7 @@ export function AdminTableEditor({
                 <Table data-testid="admin-editor-table">
                   <TableHeader>
                     <TableRow>
-                      <TableHead>{schema.pk_cols.join(' / ')}</TableHead>
+                      <TableHead>{schema.pk_cols.map(sentenceCase).join(' / ')}</TableHead>
                       {schema.columns.map((c) => (
                         <TableHead key={c.name}>{headerLabel(c)}</TableHead>
                       ))}
@@ -601,7 +607,7 @@ export function AdminTableEditor({
                         <TableRow key={keyText}>
                           <TableCell className="font-medium tabular-nums">{keyText}</TableCell>
                           {schema.columns.map((c) => (
-                            <TableCell key={c.name}>
+                            <TableCell key={c.name} className="min-w-[7.5rem] max-w-[18rem]">
                               {/*
                                 A file a document points at opens from its
                                 cell: the label says which file, the button

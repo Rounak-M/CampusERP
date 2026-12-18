@@ -70,10 +70,10 @@ export function ActivitiesDesk({
   return (
     <div className="space-y-4">
       {readError ? (
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{readError}</p>
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{readError}</p>
       ) : null}
       {loadError ? (
-        <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-800">{loadError}</p>
+        <p className="rounded-md border border-danger-border bg-danger-soft p-2 text-sm text-danger">{loadError}</p>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -138,35 +138,35 @@ export function ActivitiesDesk({
         />
       ) : null}
 
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">
-          <thead className="border-b bg-muted/40">
+          <thead className="border-b bg-muted/70">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Activity
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Student
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Type
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Achievement
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Started
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Verification
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                 Approval
               </th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">
                 Evidence
               </th>
-              <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">
                 Actions
               </th>
             </tr>
@@ -209,20 +209,20 @@ export function ActivitiesDesk({
       </div>
 
       {report.length > 0 ? (
-        <div className="overflow-x-auto rounded-lg border border-border">
+        <div className="overflow-x-auto rounded-lg border border-border bg-card">
           <table className="w-full text-sm">
-            <thead className="border-b bg-muted/40">
+            <thead className="border-b bg-muted/70">
               <tr>
-                <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                   Type
                 </th>
-                <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <th className="px-3 py-2 text-left text-[12.5px] font-medium text-muted-foreground">
                   Approval
                 </th>
-                <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">
                   Activities
                 </th>
-                <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <th className="px-3 py-2 text-right text-[12.5px] font-medium text-muted-foreground">
                   Awards
                 </th>
               </tr>

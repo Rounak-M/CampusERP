@@ -250,7 +250,7 @@ function FeedbackForm({ task, onClose }: { task: FeedbackTask; onClose: () => vo
       ))}
 
       {error ? <ErrorPanel message={error} /> : null}
-      {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {notice ? <p className="text-sm text-success">{notice}</p> : null}
 
       <div className="flex gap-2">
         <Button onClick={submit} disabled={busy}>
