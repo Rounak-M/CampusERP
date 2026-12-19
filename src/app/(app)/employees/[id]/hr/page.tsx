@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { SensitivePanel, type SensitiveCan, type SensitiveRow } from '@/features/detail/sensitive-panel';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDate } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -44,10 +46,13 @@ type DocumentRow = {
  */
 export default async function EmployeeHrPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
 
   const employeeId = Number(id);
   if (!Number.isInteger(employeeId) || employeeId <= 0) notFound();
+  if (!canReadModule(ctx, 'EMPLOYEE') && ctx.employee_id !== employeeId) {
+    return <AccessDenied title="Secure HR file" reason="You can only view your own HR file unless your role grants access to the EMPLOYEE module." />;
+  }
 
   const [sensitiveRes, documentsRes] = await Promise.all([
     safeRpc<SensitivePayload>(supabase, 'emp_sensitive_list', { p_employee_id: employeeId }),

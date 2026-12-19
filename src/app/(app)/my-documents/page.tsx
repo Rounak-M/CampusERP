@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState, ErrorPanel } from '@/components/ui/empty-state';
@@ -12,6 +13,9 @@ export const dynamic = 'force-dynamic';
 export default async function MyDocumentsPage() {
   const { ctx, supabase } = await requireContext();
   const studentId = ctx.student_id;
+  if (studentId === null) {
+    return <AccessDenied title="My documents" reason="This screen is only open to accounts linked to a student record." />;
+  }
 
   // The database decides which documents this caller may read; the page only shows
   // what `student_document_list` returns for the caller's own student record.

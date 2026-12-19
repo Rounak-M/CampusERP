@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
@@ -9,6 +10,7 @@ import {
 import { PropertyHierarchy } from '@/features/structure/property-hierarchy';
 import { StructureCascade } from '@/features/structure/structure-cascade';
 import { readTable } from '@/features/shared/reads';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -32,7 +34,10 @@ type RoomRow = { room_id: number; building_id: number; room_code: string };
  * that owns them.
  */
 export default async function StructurePage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'INSTITUTION')) {
+    return <AccessDenied title="Institution structure" reason="It belongs to the INSTITUTION module, and your account does not have access to it." />;
+  }
 
   const [institutions, universities, campuses, departments, programmes, lands, buildings, floors, rooms] =
     await Promise.all([

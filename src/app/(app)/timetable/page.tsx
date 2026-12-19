@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +14,7 @@ import type {
   TimetableOffering,
   TimetableSection,
 } from '@/features/timetable/types';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -39,7 +41,10 @@ export default async function TimetablePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'TIMETABLE')) {
+    return <AccessDenied title="Timetable" reason="It belongs to the TIMETABLE module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const offeringId = idParam(sp.pto);
 

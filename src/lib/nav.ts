@@ -1,4 +1,4 @@
-import type { SimsContext } from '@/lib/context';
+import { canReadAnyModule, isGlobalScoped, type SimsContext } from '@/lib/context';
 import { STAFF_SECTIONS } from '@/lib/staff-sections';
 
 export type NavItem = {
@@ -217,22 +217,20 @@ export const NAV_GROUPS: NavGroup[] = [
 /** Flat back-compat view of every nav item, in group order. */
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => [...g.items, ...(g.children ?? [])]);
 
-function itemVisible(i: NavItem, ctx: SimsContext, mods: ReadonlySet<string>): boolean {
+function itemVisible(i: NavItem, ctx: SimsContext): boolean {
   if (i.studentOnly) return ctx.student_id !== null;
   if (i.employeeOnly) return ctx.employee_id !== null;
   if (!i.module) return true;
-  if (i.globalOnly && !ctx.roles.some((r) => r.scope_type === 'GLOBAL')) return false;
-  const readable = Array.isArray(i.module) ? i.module.some((m) => mods.has(m)) : mods.has(i.module);
-  return readable || (i.alsoStudent === true && ctx.student_id !== null);
+  if (i.globalOnly && !isGlobalScoped(ctx)) return false;
+  return canReadAnyModule(ctx, i.module) || (i.alsoStudent === true && ctx.student_id !== null);
 }
 
 /** Visible groups (empty groups dropped), item order preserved within each group. */
 export function visibleNavGroups(ctx: SimsContext): NavGroup[] {
-  const mods = new Set(ctx.readable_modules);
   const out: NavGroup[] = [];
   for (const g of NAV_GROUPS) {
-    const items = g.items.filter((i) => itemVisible(i, ctx, mods));
-    const children = g.children?.filter((i) => itemVisible(i, ctx, mods));
+    const items = g.items.filter((i) => itemVisible(i, ctx));
+    const children = g.children?.filter((i) => itemVisible(i, ctx));
     if (items.length > 0) out.push({ ...g, items, ...(children && children.length > 0 ? { children } : {}) });
   }
   return out;

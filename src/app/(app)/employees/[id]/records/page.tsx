@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailFields, DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeSelectOne, safeSelectWhere } from '@/features/detail/detail-data';
+import { canReadModule } from '@/lib/context';
 import { formatDate } from '@/lib/format';
 import { label, loadLabels } from '@/features/shared/lookup-labels';
 import { requireContext } from '@/lib/server-context';
@@ -44,10 +46,13 @@ type Assignment = {
  */
 export default async function EmployeeRecordsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
 
   const employeeId = Number(id);
   if (!Number.isInteger(employeeId) || employeeId <= 0) notFound();
+  if (!canReadModule(ctx, 'EMPLOYEE') && ctx.employee_id !== employeeId) {
+    return <AccessDenied title="Employee record" reason="You can only view your own employee record unless your role grants access to the EMPLOYEE module." />;
+  }
 
   const [employeeRes, assignmentRes] = await Promise.all([
     safeSelectOne<Employee>(

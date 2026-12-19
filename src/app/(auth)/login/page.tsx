@@ -11,6 +11,20 @@ import { createClient } from '@/lib/supabase/client';
 import { loginSchema } from '@/lib/validation';
 import { safeNextPath } from '@/lib/utils';
 
+const PRESENTATION_PASSWORD = 'SimsTest@2026';
+
+const PRESENTATION_ACCOUNTS = [
+  { label: 'Admin', role: 'SUPER_ADMIN', email: 'sims.test.admin@gmail.com' },
+  { label: 'Faculty', role: 'FACULTY', email: 'sims.test.employee@gmail.com' },
+  { label: 'Student', role: 'STUDENT', email: 'sims.test.student@gmail.com' },
+] as const;
+
+// Show one-click demo buttons on a local Supabase instance, or when explicitly
+// opted in via NEXT_PUBLIC_SHOW_PRESENTATION_LOGINS=true for a demo environment.
+const SHOW_PRESENTATION_LOGINS =
+  process.env.NEXT_PUBLIC_SHOW_PRESENTATION_LOGINS === 'true' ||
+  /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '');
+
 /**
  * The sign-in card.
  *
@@ -23,19 +37,18 @@ function LoginCard({ next }: { next: string }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+  const busy = busyKey !== null;
 
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  async function signIn(credentials: { email: string; password: string }, key: string) {
     setError(null);
-
-    const parsed = loginSchema.safeParse({ email, password });
+    const parsed = loginSchema.safeParse(credentials);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? 'Check the form and try again.');
       return;
     }
 
-    setBusy(true);
+    setBusyKey(key);
     const supabase = createClient();
     const { error: signInError } = await supabase.auth.signInWithPassword(parsed.data);
     if (signInError) {
@@ -47,7 +60,7 @@ function LoginCard({ next }: { next: string }) {
         () => undefined,
       );
       setError(signInError.message);
-      setBusy(false);
+      setBusyKey(null);
       return;
     }
     // Record the successful sign-in, which "Recent sign-ins" and the login
@@ -58,6 +71,11 @@ function LoginCard({ next }: { next: string }) {
     );
     router.replace(next);
     router.refresh();
+  }
+
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    await signIn({ email, password }, 'form');
   }
 
   return (
@@ -106,9 +124,37 @@ function LoginCard({ next }: { next: string }) {
         {error && <ErrorPanel message={error} />}
 
         <Button type="submit" size="lg" className="w-full" disabled={busy}>
-          {busy ? 'Signing in…' : 'Sign in'}
+          {busyKey === 'form' ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
+
+      {SHOW_PRESENTATION_LOGINS ? (
+        <section aria-labelledby="presentation-logins-heading" className="mt-8 border-t border-border pt-6">
+          <h2 id="presentation-logins-heading" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Presentation logins
+          </h2>
+          <div className="mt-3 grid gap-2">
+            {PRESENTATION_ACCOUNTS.map((account) => (
+              <Button
+                key={account.email}
+                type="button"
+                variant="outline"
+                className="h-auto w-full justify-between px-3 py-2 text-left"
+                disabled={busy}
+                onClick={() => signIn({ email: account.email, password: PRESENTATION_PASSWORD }, account.email)}
+              >
+                <span className="flex flex-col">
+                  <span className="text-sm font-medium">
+                    {busyKey === account.email ? `Signing in as ${account.label}…` : account.label}
+                  </span>
+                  <span className="text-xs font-normal text-muted-foreground">{account.email}</span>
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">{account.role}</span>
+              </Button>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </AuthFrame>
   );
 }

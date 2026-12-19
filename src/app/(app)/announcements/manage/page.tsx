@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDateTime } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -31,7 +33,10 @@ type ManagedAnnouncement = {
  * "awaiting my decision".
  */
 export default async function AnnouncementsManagePage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'COMMUNICATION')) {
+    return <AccessDenied title="Manage announcements" reason="It belongs to the COMMUNICATION module, and your account does not have access to it." />;
+  }
 
   const { data, error } = await safeRpc<ManagedAnnouncement[]>(supabase, 'announcements_manage', {
     p_limit: 50,

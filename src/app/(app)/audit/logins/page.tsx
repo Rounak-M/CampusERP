@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DetailTable, DetailStack } from '@/features/detail/detail-ui';
 import { safeSelect } from '@/features/shared/server-rpc';
+import { canReadAnyModule } from '@/lib/context';
 import { formatDateTime } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -29,7 +31,10 @@ type LoginRow = {
  * therefore shows whatever the database allows and nothing more.
  */
 export default async function AuditLoginsPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadAnyModule(ctx, ['IAM', 'AUDIT'])) {
+    return <AccessDenied title="Sign-in history" reason="It belongs to the IAM or AUDIT module, and your account does not have access to it." />;
+  }
 
   const { rows, error } = await safeSelect<LoginRow>(
     supabase,

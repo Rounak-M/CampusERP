@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadAnyModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -37,10 +39,13 @@ type DocumentRow = {
  */
 export default async function StudentDocumentsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
 
   const studentId = Number(id);
   if (!Number.isInteger(studentId) || studentId <= 0) notFound();
+  if (!canReadAnyModule(ctx, ['STUDENT', 'DOCUMENT']) && ctx.student_id !== studentId) {
+    return <AccessDenied title="Documents" reason="You can only view your own documents unless your role grants access to the STUDENT or DOCUMENT module." />;
+  }
 
   const { data, error } = await safeRpc<DocumentRow[]>(supabase, 'student_document_list', {
     p_student_id: studentId,

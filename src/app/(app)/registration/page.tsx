@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,6 +15,7 @@ import type {
   TermInfoRow,
   TermOffering,
 } from '@/features/registration/types';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -61,7 +63,10 @@ export default async function RegistrationPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'REGISTRATION')) {
+    return <AccessDenied title="Registration" reason="It belongs to the REGISTRATION module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const offeringId = idParam(sp.pto);
   const registrationId = idParam(sp.tr);

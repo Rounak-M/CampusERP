@@ -3157,14 +3157,23 @@ WHERE a.title = 'Demo University orientation'
 -- ---------------------------------------------------------------------------------------------
 
 INSERT INTO public.user_permission_override (user_id, permission_id, permission_effect, scope_type, valid_from, valid_to, granted_by_user_id, justification)
-SELECT 3, p.permission_id, 'ALLOW', 'GLOBAL', '2025-07-01 00:00:00+00'::timestamptz,
-       '2026-06-30 23:59:59+00'::timestamptz, 3,
+SELECT sa.user_id, p.permission_id, 'ALLOW', 'GLOBAL', '2025-07-01 00:00:00+00'::timestamptz,
+       '2026-06-30 23:59:59+00'::timestamptz, sa.user_id,
        'The demo super administrator reads the fee benefit records of the whole institution.'
 FROM public.permission p
+CROSS JOIN LATERAL (
+    SELECT ura.user_id
+      FROM public.user_role_assignment ura
+      JOIN public.role r ON r.role_id = ura.role_id
+     WHERE r.role_code = 'SUPER_ADMIN'
+       AND ura.assignment_status = 'ACTIVE'
+     ORDER BY ura.user_id
+     LIMIT 1
+) sa
 WHERE p.permission_code = 'FEES.FEE_BENEFIT.READ'
   AND NOT EXISTS (
     SELECT 1 FROM public.user_permission_override x
-     WHERE x.user_id = 3
+     WHERE x.user_id = sa.user_id
        AND x.permission_id = p.permission_id
        AND x.scope_type = 'GLOBAL'
   );

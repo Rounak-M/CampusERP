@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { loadDashboardStats, loadStudentDashboard, readableModuleList } from '@/features/dashboard-stats';
+import { canReadModule } from '@/lib/context';
 import { displayName, formatMoney, humanise, formatNumber, formatPercent, formatTime } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -178,34 +179,46 @@ export default async function DashboardPage() {
 
   const stats = await loadDashboardStats(supabase);
   const modules = readableModuleList(ctx);
+  const canAdmission = canReadModule(ctx, 'ADMISSION');
+  const canRegistration = canReadModule(ctx, 'REGISTRATION');
+  const canAttendance = canReadModule(ctx, 'ATTENDANCE');
+  const canResults = canReadModule(ctx, 'RESULT');
+  const canFees = canReadModule(ctx, 'FEES');
+  const canEnrolments = canReadModule(ctx, 'STUDENT');
 
   return (
     <>
       <PageHeader
         title={`Welcome, ${displayName(ctx.username)}`}
-        description="An overview of the institution. Every figure is limited to what your role can see."
+        description="An overview of what your role can see."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <StatTile
-          icon={<ClipboardList />}
-          label="Applications"
-          value={formatNumber(stats.applications.reduce((a, r) => a + r.n, 0))}
-          hint={`${stats.applications.length} ${stats.applications.length === 1 ? 'status' : 'statuses'}`}
-        />
-        <StatTile
-          icon={<GraduationCap />}
-          label="Term registrations"
-          value={formatNumber(stats.registrations.reduce((a, r) => a + r.n, 0))}
-          hint={`${stats.registrations.length} ${stats.registrations.length === 1 ? 'status' : 'statuses'}`}
-        />
-        <StatTile
-          icon={<CircleDollarSign />}
-          label="Fee outstanding"
-          value={formatMoney(stats.feeOutstanding?.balance ?? 0)}
-          tone={(stats.feeOutstanding?.balance ?? 0) > 0 ? 'warning' : 'default'}
-          hint={`${formatNumber(stats.feeOutstanding?.overdue_assessments ?? 0)} overdue`}
-        />
+        {canAdmission ? (
+          <StatTile
+            icon={<ClipboardList />}
+            label="Applications"
+            value={formatNumber(stats.applications.reduce((a, r) => a + r.n, 0))}
+            hint={`${stats.applications.length} ${stats.applications.length === 1 ? 'status' : 'statuses'}`}
+          />
+        ) : null}
+        {canRegistration ? (
+          <StatTile
+            icon={<GraduationCap />}
+            label="Term registrations"
+            value={formatNumber(stats.registrations.reduce((a, r) => a + r.n, 0))}
+            hint={`${stats.registrations.length} ${stats.registrations.length === 1 ? 'status' : 'statuses'}`}
+          />
+        ) : null}
+        {canFees ? (
+          <StatTile
+            icon={<CircleDollarSign />}
+            label="Fee outstanding"
+            value={formatMoney(stats.feeOutstanding?.balance ?? 0)}
+            tone={(stats.feeOutstanding?.balance ?? 0) > 0 ? 'warning' : 'default'}
+            hint={`${formatNumber(stats.feeOutstanding?.overdue_assessments ?? 0)} overdue`}
+          />
+        ) : null}
         <StatTile
           icon={<LayoutGrid />}
           label="Modules readable"
@@ -215,58 +228,64 @@ export default async function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <StatusBreakdown title="Admission applications" rows={stats.applications} />
-        <StatusBreakdown title="Term registrations" rows={stats.registrations} />
-        <StatusBreakdown title="Sessions (30 days)" rows={stats.sessions} />
-        <StatusBreakdown title="Term results" rows={stats.termResults} />
+        {canAdmission ? <StatusBreakdown title="Admission applications" rows={stats.applications} /> : null}
+        {canRegistration ? <StatusBreakdown title="Term registrations" rows={stats.registrations} /> : null}
+        {canAttendance ? <StatusBreakdown title="Sessions (30 days)" rows={stats.sessions} /> : null}
+        {canResults ? <StatusBreakdown title="Term results" rows={stats.termResults} /> : null}
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Fee collection · last 6 months</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {stats.feeCollection.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No collections visible to you.</p>
-            ) : (
-              <CollectionChart rows={stats.feeCollection} />
-            )}
-          </CardContent>
-        </Card>
+      {canFees || canEnrolments ? (
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          {canFees ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Fee collection · last 6 months</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {stats.feeCollection.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No collections visible to you.</p>
+                ) : (
+                  <CollectionChart rows={stats.feeCollection} />
+                )}
+              </CardContent>
+            </Card>
+          ) : null}
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Enrolments by programme</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {stats.enrolments.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No enrolments visible to you.</p>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Programme</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Students</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {stats.enrolments.map((e) => (
-                    <TableRow key={`${e.programme_id}-${e.enrolment_status}`}>
-                      <TableCell>{e.label}</TableCell>
-                      <TableCell>
-                        <Badge variant={statusVariant(e.enrolment_status)}>{e.enrolment_status}</Badge>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{formatNumber(e.n)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+          {canEnrolments ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Enrolments by programme</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {stats.enrolments.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No enrolments visible to you.</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Programme</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead className="text-right">Students</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {stats.enrolments.map((e) => (
+                        <TableRow key={`${e.programme_id}-${e.enrolment_status}`}>
+                          <TableCell>{e.label}</TableCell>
+                          <TableCell>
+                            <Badge variant={statusVariant(e.enrolment_status)}>{e.enrolment_status}</Badge>
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">{formatNumber(e.n)}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+          ) : null}
+        </div>
+      ) : null}
     </>
   );
 }

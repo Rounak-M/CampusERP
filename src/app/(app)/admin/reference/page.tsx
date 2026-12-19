@@ -1,7 +1,9 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { ReferenceEditor, type RefTable } from '@/features/reference/reference-editor';
 import { readRpcRows } from '@/features/shared/reads';
+import { canReadModule } from '@/lib/context';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +15,10 @@ export const dynamic = 'force-dynamic';
  * renders it and hands the writes to `ref_save` / `ref_delete`.
  */
 export default async function ReferenceDataPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'IAM')) {
+    return <AccessDenied title="Reference data" reason="It belongs to the IAM module, and your account does not have access to it." />;
+  }
 
   const { data: tables, error } = await readRpcRows<RefTable>(supabase, 'ref_list');
 

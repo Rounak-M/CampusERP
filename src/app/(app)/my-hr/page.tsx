@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState, ErrorPanel } from '@/components/ui/empty-state';
@@ -28,6 +29,9 @@ export const dynamic = 'force-dynamic';
 export default async function MyHrPage() {
   const { ctx, supabase } = await requireContext();
   const employeeId = ctx.employee_id;
+  if (employeeId === null) {
+    return <AccessDenied title="My HR records" reason="This screen is only open to accounts linked to an employee record." />;
+  }
 
   // Every read below is scoped to the caller's own employee record; the database
   // still decides whether the caller may see it.

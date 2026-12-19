@@ -5887,7 +5887,7 @@ INSERT INTO public.student_user_account VALUES (2, 3, '2026-12-18 13:30:33.13588
 -- Data for Name: user_permission_override; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.user_permission_override VALUES (1, 3, 278, 'ALLOW', 'GLOBAL', NULL, DEFAULT, '2025-07-01 00:00:00+00', '2026-06-30 23:59:59+00', 3, 'The demo super administrator reads the fee benefit records of the whole institution.', '2026-12-18 13:30:33.654688+00');
+INSERT INTO public.user_permission_override VALUES (1, 1, 278, 'ALLOW', 'GLOBAL', NULL, DEFAULT, '2025-07-01 00:00:00+00', '2026-06-30 23:59:59+00', 1, 'The demo super administrator reads the fee benefit records of the whole institution.', '2026-12-18 13:30:33.654688+00');
 
 
 --

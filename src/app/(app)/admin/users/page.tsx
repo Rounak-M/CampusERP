@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { IamUserTable, type IamUser } from '@/features/iam/iam-client';
 import { Pagination } from '@/features/shared/pagination';
 import { SearchForm } from '@/features/shared/search-form';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -20,7 +22,10 @@ export default async function AdminUsersPage({
   searchParams: Promise<{ q?: string; status?: string; offset?: string }>;
 }) {
   const { q, status, offset } = await searchParams;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'IAM')) {
+    return <AccessDenied title="Users and roles" reason="It belongs to the IAM module, and your account does not have access to it." />;
+  }
 
   const search = (q ?? '').trim();
   const statusFilter = (status ?? '').trim();

@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,6 +13,7 @@ import {
   NewApplicationForm,
 } from '@/features/admissions/admissions-client';
 import type { AdmissionApplicant, AdmissionApplication, AdmissionRow, LookupOption } from '@/features/admissions/types';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -31,7 +33,10 @@ function toOptions<T extends Record<string, unknown>>(rows: T[], idKey: string, 
 }
 
 export default async function AdmissionsPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'ADMISSION')) {
+    return <AccessDenied title="Admissions" reason="It belongs to the ADMISSION module, and your account does not have access to it." />;
+  }
 
   const [applications, applicants, programmes, years, categories, genders, countries, socialCategories, schemes, semesters] =
     await Promise.all([

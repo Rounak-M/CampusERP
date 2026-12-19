@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { distinctValues, filterByQuery, labelFor } from '@/features/shared/filter';
 import { readTable } from '@/features/shared/reads';
 import { SearchForm } from '@/features/shared/search-form';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -59,7 +61,10 @@ function first(value: string | string[] | undefined): string {
  * that plan in one semester. Both are read through RLS.
  */
 export default async function CurriculumPage({ searchParams }: { searchParams: SearchParams }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'CURRICULUM')) {
+    return <AccessDenied title="Curriculum" reason="It belongs to the CURRICULUM module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const q = first(sp.q);
   const schemeFilter = first(sp.scheme);

@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DetailFields, DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatMoney } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -42,7 +44,10 @@ type Receipt = {
  */
 export default async function FinanceReceiptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'FEES') && ctx.student_id === null) {
+    return <AccessDenied title="Fee receipt" reason="It is open only to linked students viewing their own receipt and roles with access to the FEES module." />;
+  }
 
   const receiptId = Number(id);
   if (!Number.isInteger(receiptId) || receiptId <= 0) notFound();

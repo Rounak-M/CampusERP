@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
@@ -7,6 +8,7 @@ import { readActivityTypes, readStudents, tableOptions } from '@/features/activi
 import type { ActivityReportRow, StudentActivityRow } from '@/features/activities/types';
 import { SearchForm } from '@/features/shared/search-form';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -27,7 +29,10 @@ export default async function ActivitiesPage({
 }: {
   searchParams: Promise<{ q?: string; approval?: string }>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'STUDENT') && ctx.student_id === null) {
+    return <AccessDenied title="Activities" reason="It is open only to linked students and roles with access to the STUDENT module." />;
+  }
   const sp = await searchParams;
 
   const q = (sp.q ?? '').trim();

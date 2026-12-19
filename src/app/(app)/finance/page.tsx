@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { EmptyState, ErrorPanel } from '@/components/ui/empty-state';
@@ -22,6 +23,7 @@ import type {
   StructureRow,
 } from '@/features/finance/types';
 import { safeRpc, safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -81,7 +83,10 @@ export default async function FinancePage({
 }: {
   searchParams: Promise<{ tab?: string; q?: string; status?: string; account?: string }>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'FEES')) {
+    return <AccessDenied title="Fees & finance" reason="It belongs to the FEES module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
 
   const tab = resolveTab(sp.tab);

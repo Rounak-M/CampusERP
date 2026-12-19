@@ -1,15 +1,20 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { MfaGapTable, MfaPolicyTable, type MfaGap, type MfaPolicy } from '@/features/iam/mfa-client';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
 
 export default async function MfaPolicyPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'IAM')) {
+    return <AccessDenied title="Multi-factor policy" reason="It belongs to the IAM module, and your account does not have access to it." />;
+  }
 
   // Both reads require IAM.ALL.READ; a refusal is shown rather than thrown.
   const policies = await safeRows<MfaPolicy>(supabase, 'iam_mfa_policy_list');

@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,7 +39,10 @@ type MyTermResult = {
 };
 
 export default async function MyResultsPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (ctx.student_id === null) {
+    return <AccessDenied title="My results" reason="This screen is only open to accounts linked to a student record." />;
+  }
   const { data, error } = await rpcSafe<MyTermResult[]>(supabase, 'my_results');
   const terms = Array.isArray(data) ? data : [];
 

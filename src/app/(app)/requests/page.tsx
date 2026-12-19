@@ -1,9 +1,11 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { ServiceRequestForm, ServiceRequestWorkspace, type ServiceRequest, type Term } from '@/features/requests/requests-client';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -11,6 +13,9 @@ export const dynamic = 'force-dynamic';
 
 export default async function RequestsPage() {
   const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'DOCUMENT') && ctx.student_id === null) {
+    return <AccessDenied title="Hall ticket and graduation requests" reason="It is open only to linked students and roles with access to the DOCUMENT module." />;
+  }
 
   // The database decides which students' requests this caller may read.
   const requests = await safeRows<ServiceRequest>(supabase, 'svc_request_list');

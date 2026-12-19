@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +19,7 @@ import type {
   ClassSessionRow,
   CorrectionRequestRow,
 } from '@/features/attendance/types';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatDateTime, formatNumber, formatPercent } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -55,7 +57,10 @@ export default async function AttendancePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'ATTENDANCE')) {
+    return <AccessDenied title="Attendance" reason="It belongs to the ATTENDANCE module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const sessionId = idParam(sp.session);
 

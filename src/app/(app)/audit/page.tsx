@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { Input, Label, Select } from '@/components/ui/input';
 import { AuditTable, type AuditRow } from '@/features/audit/audit-client';
 import { Pagination } from '@/features/shared/pagination';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -20,7 +22,10 @@ export default async function AuditPage({
   searchParams: Promise<{ q?: string; module?: string; action?: string; from?: string; to?: string; offset?: string }>;
 }) {
   const { q, module: moduleCode, action, from, to, offset } = await searchParams;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'AUDIT')) {
+    return <AccessDenied title="Audit log" reason="It belongs to the AUDIT module, and your account does not have access to it." />;
+  }
 
   const search = (q ?? '').trim();
   const moduleFilter = (moduleCode ?? '').trim();

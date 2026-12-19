@@ -17,7 +17,7 @@ import {
 import { SeedCatalogue, type SeedTableRead } from '@/features/schema/seed-catalogue';
 import { SEED_TABLES, type SeedTable } from '@/features/schema/seed-tables';
 import { safeRows } from '@/features/shared/server-rpc';
-import { canReadModule } from '@/lib/context';
+import { canReadAnyModule, isGlobalScoped } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -42,13 +42,25 @@ export async function SchemaScreen({ entry }: { entry: SchemaModule }) {
   // modules behind it. The address has to agree with the sidebar, otherwise a
   // typed URL would open a screen the navigation deliberately hides. The
   // database still refuses the data itself - this is the door, not the lock.
-  if (!entry.accessModules.some((module) => canReadModule(ctx, module))) {
+  if (!canReadAnyModule(ctx, entry.accessModules)) {
     return (
       <>
         <PageHeader title={`${entry.module} · ${entry.title}`} description={entry.description} />
         <EmptyState
           title="This screen is not open to your account"
           description={`It belongs to the ${entry.accessModules.join(' or ')} module, and your account reads neither. The sidebar only offers it to the accounts that may use it.`}
+        />
+      </>
+    );
+  }
+
+  if (entry.module === '38' && !isGlobalScoped(ctx)) {
+    return (
+      <>
+        <PageHeader title={`${entry.module} · ${entry.title}`} description={entry.description} />
+        <EmptyState
+          title="Institution-wide access needed"
+          description="The index catalogue is shown only to roles that hold this module across the whole institution."
         />
       </>
     );

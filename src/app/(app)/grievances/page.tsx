@@ -1,9 +1,11 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { GrievanceDesk, GrievanceSubmitForm, MyGrievances, type Lookup, type MyGrievance } from '@/features/grievances/grievance-client';
 import { safeRows, safeSelect } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -13,7 +15,10 @@ export default async function GrievancesPage() {
   const { ctx, supabase } = await requireContext();
 
   const isStudent = ctx.student_id !== null;
-  const canReadDesk = ctx.readable_modules.includes('GRIEVANCE');
+  const canReadDesk = canReadModule(ctx, 'GRIEVANCE');
+  if (!canReadDesk && !isStudent) {
+    return <AccessDenied title="Grievances" reason="It is open only to linked students and roles with access to the GRIEVANCE module." />;
+  }
 
   const mine = isStudent ? await safeRows<MyGrievance>(supabase, 'grievance_my') : { rows: [], error: null };
   const desk = canReadDesk ? await safeRows<{ grievance_id: number; status: string; priority: string }>(supabase, 'grievance_list', { p_limit: 50 }) : { rows: [], error: null };

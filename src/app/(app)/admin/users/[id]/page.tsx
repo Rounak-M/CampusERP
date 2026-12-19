@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import {
@@ -9,6 +10,7 @@ import {
   type UserDetail,
 } from '@/features/iam/iam-client';
 import { asJsonArray, asJsonObject, safeRpc, safeRows, safeSelect } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +18,10 @@ export const dynamic = 'force-dynamic';
 export default async function AdminUserDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const userId = Number.parseInt(id, 10);
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'IAM')) {
+    return <AccessDenied title="Users and roles" reason="It belongs to the IAM module, and your account does not have access to it." />;
+  }
 
   if (!Number.isFinite(userId)) {
     return (

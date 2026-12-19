@@ -1,9 +1,11 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { AdminTableEditor } from '@/features/admin/admin-table-editor';
 import { FeedbackResultsExplorer, FeedbackTaskList, type FeedbackCycleOption, type FeedbackTask } from '@/features/feedback/feedback-client';
 import { safeRows, safeSelect } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -11,6 +13,9 @@ export const dynamic = 'force-dynamic';
 
 export default async function FeedbackPage() {
   const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'FEEDBACK')) {
+    return <AccessDenied title="Feedback" reason="It belongs to the FEEDBACK module, and your account does not have access to it." />;
+  }
 
   // `feedback_my_tasks` is the student's own work list; it returns nothing for staff.
   const tasks = await safeRows<FeedbackTask>(supabase, 'feedback_my_tasks');
@@ -35,7 +40,7 @@ export default async function FeedbackPage() {
 
   const pending = tasks.rows.filter((t) => !t.submitted).length;
   const submitted = tasks.rows.length - pending;
-  const canReadResults = ctx.readable_modules.includes('FEEDBACK');
+  const canReadResults = canReadModule(ctx, 'FEEDBACK');
 
   return (
     <>

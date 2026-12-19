@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { DetailFields, DetailStack, JsonBlock } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDateTime } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -34,7 +36,10 @@ type AuditEntry = {
  */
 export default async function AuditEntryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'AUDIT')) {
+    return <AccessDenied title="Audit log" reason="It belongs to the AUDIT module, and your account does not have access to it." />;
+  }
 
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) notFound();

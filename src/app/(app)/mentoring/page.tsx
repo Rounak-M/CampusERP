@@ -1,15 +1,20 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
 import { MentoringWorkspace, type MentoringAssignment } from '@/features/mentoring/mentoring-client';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
 
 export default async function MentoringPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'MENTORING')) {
+    return <AccessDenied title="Mentoring" reason="It belongs to the MENTORING module, and your account does not have access to it." />;
+  }
 
   // The database decides which assignments this caller may read.
   const assignments = await safeRows<MentoringAssignment>(supabase, 'mentoring_assignments', { p_limit: 50 });

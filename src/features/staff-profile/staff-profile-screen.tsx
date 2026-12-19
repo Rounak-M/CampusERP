@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ErrorPanel } from '@/components/ui/empty-state';
@@ -13,6 +14,7 @@ import { StaffProfileDesk } from '@/features/staff-profile/staff-profile-client'
 import type { StaffActivityRow, StaffReportRow } from '@/features/staff-profile/types';
 import { SearchForm } from '@/features/shared/search-form';
 import { safeRows } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -49,7 +51,16 @@ export async function StaffProfileScreen({
   formAction = '/staff-profile',
   heading,
 }: StaffProfileScreenProps) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'STAFF_PROFILE')) {
+    return (
+      <AccessDenied
+        title={heading?.title ?? 'Staff profile'}
+        description={heading?.description ?? 'Faculty activities, publications, research projects and supporting evidence.'}
+        reason="It belongs to the STAFF_PROFILE module, and your account does not have access to it."
+      />
+    );
+  }
 
   const [activities, report, types, years, employees, evidenceTypes, participationLevels, roleTypes, documentTypes, indexingAgencies] =
     await Promise.all([

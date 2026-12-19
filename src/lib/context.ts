@@ -74,7 +74,29 @@ export function canAny(ctx: SimsContext, ...permissions: string[]): boolean {
   return permissions.some((p) => ctx.permissions.includes(p));
 }
 
-/** True when the caller can read the given module (the sidebar's visibility rule). */
+/** True when the caller holds any role scoped across the entire system (`GLOBAL`). */
+export function isGlobalScoped(ctx: SimsContext): boolean {
+  return ctx.roles.some((r) => r.scope_type === 'GLOBAL');
+}
+
+/**
+ * True when the caller can read the given module at a non-SELF scope.
+ *
+ * `my_context().readable_modules` includes SELF-scoped grants while
+ * `my_context().permissions` excludes them (S-9). When a caller holds any
+ * SELF-scoped role, require a matching non-SELF `*.READ` grant so SELF-only
+ * access (e.g. `STUDENT`) never unlocks institutional module screens, even
+ * for multi-role accounts.
+ */
 export function canReadModule(ctx: SimsContext, module: string): boolean {
-  return ctx.readable_modules.includes(module);
+  if (!ctx.readable_modules.includes(module)) return false;
+  if (ctx.roles.some((r) => r.scope_type === 'SELF')) {
+    return ctx.permissions.some((p) => p.startsWith(`${module}.`) && p.endsWith('.READ'));
+  }
+  return true;
+}
+
+/** True when the caller can read any of the given modules (matching `canReadModule`). */
+export function canReadAnyModule(ctx: SimsContext, modules: string | readonly string[]): boolean {
+  return Array.isArray(modules) ? modules.some((m) => canReadModule(ctx, m)) : canReadModule(ctx, modules as string);
 }

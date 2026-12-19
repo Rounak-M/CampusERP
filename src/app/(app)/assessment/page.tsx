@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +18,7 @@ import type {
   AssessmentOfferingInfo,
   AssessmentSheetRow,
 } from '@/features/assessment/types';
+import { canReadAnyModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -34,7 +36,10 @@ export default async function AssessmentPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadAnyModule(ctx, ['ASSESSMENT', 'RESULT'])) {
+    return <AccessDenied title="Assessment" reason="It belongs to the ASSESSMENT or RESULT module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const offeringId = idParam(sp.offering);
   const eventId = idParam(sp.event);

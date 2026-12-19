@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { rpcSafe } from '@/lib/api';
-import type { SimsContext } from '@/lib/context';
+import { canReadModule, type SimsContext } from '@/lib/context';
 
 /**
  * Dashboard statistics.
@@ -107,7 +107,7 @@ export async function loadNotifications(supabase: SupabaseClient) {
   return data ?? [];
 }
 
-/** The modules the caller may read, sorted, for the dashboard's module summary. */
+/** The modules the caller may read at a non-SELF scope, sorted, for the dashboard's module summary. */
 export function readableModuleList(ctx: SimsContext): string[] {
-  return [...ctx.readable_modules].sort();
+  return ctx.readable_modules.filter((m) => canReadModule(ctx, m)).sort();
 }

@@ -7,6 +7,7 @@ import { EmptyState, ErrorPanel } from '@/components/ui/empty-state';
 import { Input, Label } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { rpcSafe } from '@/lib/api';
+import { canReadModule } from '@/lib/context';
 import { requireContext } from '@/lib/server-context';
 
 export const dynamic = 'force-dynamic';
@@ -18,18 +19,18 @@ type SearchRow = {
   subtitle: string | null;
 };
 
-/** Where a result of each kind lives in the application. */
-const KIND_ROUTE: Record<string, string> = {
-  student: '/students',
-  employee: '/employees',
-  course: '/courses',
-  programme: '/curriculum',
-  department: '/structure',
+/** Where a result of each kind lives in the application, and the module required to open it. */
+const KIND_ROUTE: Record<string, { href: string; module: string }> = {
+  student: { href: '/students', module: 'STUDENT' },
+  employee: { href: '/employees', module: 'EMPLOYEE' },
+  course: { href: '/courses', module: 'CURRICULUM' },
+  programme: { href: '/curriculum', module: 'CURRICULUM' },
+  department: { href: '/structure', module: 'INSTITUTION' },
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
   const query = (q ?? '').trim();
 
   // The database ignores queries shorter than two characters.
@@ -77,7 +78,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             </TableHeader>
             <TableBody>
               {rows.map((r) => {
-                const href = KIND_ROUTE[r.kind];
+                const target = KIND_ROUTE[r.kind];
+                const href =
+                  r.kind === 'student' && ctx.student_id !== null && r.id === ctx.student_id
+                    ? `/students/${r.id}/records`
+                    : r.kind === 'employee' && ctx.employee_id !== null && r.id === ctx.employee_id
+                      ? `/employees/${r.id}/records`
+                      : target && canReadModule(ctx, target.module)
+                        ? `${target.href}?q=${encodeURIComponent(query)}`
+                        : null;
                 return (
                   <TableRow key={`${r.kind}-${r.id}`}>
                     <TableCell>
@@ -88,7 +97,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                     <TableCell className="text-right">
                       {href ? (
                         <Link
-                          href={`${href}?q=${encodeURIComponent(query)}`}
+                          href={href}
                           className="text-sm font-medium text-primary underline-offset-4 hover:underline"
                         >
                           View

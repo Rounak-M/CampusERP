@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseContext, type SimsContext } from '@/lib/context';
+import { canReadModule, parseContext, type SimsContext } from '@/lib/context';
 import { isPublicPath } from '@/lib/supabase/middleware';
 import { NAV_GROUPS, NAV_ITEMS, visibleNav, visibleNavGroups } from '@/lib/nav';
 import { safeNextPath } from '@/lib/utils';
@@ -132,6 +132,44 @@ describe('navigation visibility', () => {
     expect(hrefs(c)).toEqual(NAV_ITEMS.map((i) => i.href));
     expect(groupIds(c)).toEqual(NAV_GROUPS.map((g) => g.id));
     expect(hrefs(c).length).toBe(NAV_ITEMS.length); // no duplicates introduced by grouping
+  });
+  it('does not treat SELF-only readable_modules as access to institutional module screens', () => {
+    const role = (role_code: string, scope_type: string) => ({
+      role_code,
+      role_name: role_code,
+      scope_type,
+      institution_id: null,
+      campus_id: null,
+      department_id: null,
+      programme_id: null,
+    });
+    const studentSelf = parseContext({
+      user_id: 3,
+      username: 'sims.test.student@gmail.com',
+      email: 'sims.test.student@gmail.com',
+      student_id: 2,
+      employee_id: null,
+      roles: [role('STUDENT', 'SELF')],
+      readable_modules: ['ADMISSION', 'ASSESSMENT', 'ATTENDANCE', 'COMMUNICATION', 'DOCUMENT', 'FEEDBACK', 'FEES', 'REGISTRATION', 'RESULT', 'STUDENT'],
+      permissions: [],
+    })!;
+    expectVisible(studentSelf, 'SELF-only student', [
+      '/dashboard', '/my-results', '/grievances', '/certificates', '/requests', '/my-documents', '/announcements', '/activities', '/settings',
+    ]);
+    expect(canReadModule(studentSelf, 'FEES')).toBe(false);
+    expect(canReadModule(studentSelf, 'ADMISSION')).toBe(false);
+    expect(canReadModule(studentSelf, 'STUDENT')).toBe(false);
+
+    // Multi-role: SELF student + INSTITUTION grievance officer keeps GRIEVANCE only.
+    const multi = {
+      ...studentSelf,
+      roles: [role('STUDENT', 'SELF'), role('GRIEVANCE_OFFICER', 'INSTITUTION')],
+      readable_modules: [...studentSelf.readable_modules, 'GRIEVANCE'],
+      permissions: ['GRIEVANCE.ALL.READ'],
+    };
+    expect(canReadModule(multi, 'GRIEVANCE')).toBe(true);
+    expect(canReadModule(multi, 'FEES')).toBe(false);
+    expect(canReadModule(multi, 'ADMISSION')).toBe(false);
   });
   it('parseContext rejects malformed payloads', () => {
     expect(parseContext(null)).toBeNull();

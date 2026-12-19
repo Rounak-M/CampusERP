@@ -1,3 +1,4 @@
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader, StatTile } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,6 +16,7 @@ import {
 import { distinctValues, filterByQuery } from '@/features/shared/filter';
 import { readTable } from '@/features/shared/reads';
 import { SearchForm } from '@/features/shared/search-form';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatNumber } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -75,7 +77,10 @@ function first(value: string | string[] | undefined): string {
  * only ever sees the years, terms and slots their role allows.
  */
 export default async function CalendarPage({ searchParams }: { searchParams: SearchParams }) {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'ACADEMIC_CALENDAR')) {
+    return <AccessDenied title="Academic calendar" reason="It belongs to the ACADEMIC_CALENDAR module, and your account does not have access to it." />;
+  }
   const sp = await searchParams;
   const q = first(sp.q);
   const status = first(sp.status).toUpperCase();

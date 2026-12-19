@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DetailFields, DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatMoney } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -83,7 +85,10 @@ type Extras = {
  */
 export default async function FinanceAccountPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'FEES') && ctx.student_id === null) {
+    return <AccessDenied title="Student financial account" reason="It is open only to linked students viewing their own account and roles with access to the FEES module." />;
+  }
 
   const accountId = Number(id);
   if (!Number.isInteger(accountId) || accountId <= 0) notFound();

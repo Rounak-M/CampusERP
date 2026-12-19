@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { AccessDenied } from '@/components/access-denied';
 import { PageHeader } from '@/components/page-header';
 import { Badge, statusVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DetailStack, DetailTable } from '@/features/detail/detail-ui';
 import { safeRpc } from '@/features/shared/server-rpc';
+import { canReadModule } from '@/lib/context';
 import { formatDate, formatMoney } from '@/lib/format';
 import { requireContext } from '@/lib/server-context';
 
@@ -33,7 +35,10 @@ type StructureRow = {
  * becomes usable once it has been approved.
  */
 export default async function FinanceStructuresPage() {
-  const { supabase } = await requireContext();
+  const { ctx, supabase } = await requireContext();
+  if (!canReadModule(ctx, 'FEES')) {
+    return <AccessDenied title="Fee structures" reason="It belongs to the FEES module, and your account does not have access to it." />;
+  }
 
   const { data, error } = await safeRpc<StructureRow[]>(supabase, 'fin_structure_list', {
     p_limit: 50,
